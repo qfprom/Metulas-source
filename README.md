@@ -7,6 +7,11 @@ Made by **stormie** (`@s.edits.storm` on TikTok)
 **Supported Headsets:** Quest 1, Quest 2, Quest Pro, Quest 3, Quest 3S (plus Android Phone / VR Box)  
 **Package ID:** `com.stormwiwormpi.metulas`
 
+## What's New in v13.1
+
+- **Fixed: Metulas closed right after loading** on some headsets (mostly reported on Quest 3S) unless the Meta menu was open. If v12 or v13 did this to you, update.
+- **Changing the menu version, Redo Setup and Start Setup no longer close Metulas.** The new menu opens right away in the running app.
+
 ## What's New in v13
 
 > **After updating, Metulas runs its setup once more**, also if you already did the old one. Your account and settings stay.
