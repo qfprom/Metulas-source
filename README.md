@@ -7,34 +7,45 @@ Made by **stormie** (`@s.edits.storm` on TikTok)
 **Supported Headsets:** Quest 1, Quest 2, Quest Pro, Quest 3, Quest 3S (plus Android Phone / VR Box)  
 **Package ID:** `com.stormwiwormpi.metulas`
 
-## What's New in v13.1
+<p align="center"><img src="screenshots/steamvr.jpg" width="100%" alt="The SteamVR menu with its library, in SteamVR's aurora home"></p>
 
-- **Fixed: Metulas closed right after loading** on some headsets (mostly reported on Quest 3S) unless the Meta menu was open. If v12 or v13 did this to you, update.
-- **Changing the menu version, Redo Setup and Start Setup no longer close Metulas.** The new menu opens right away in the running app.
+| | |
+|:---:|:---:|
+| <img src="screenshots/v57.jpg" alt="Quick Settings, App Library and Settings of v57"><br>**Meta Quest v57** | <img src="screenshots/v50.jpg" alt="App Library of v50"><br>**v50** |
+| <img src="screenshots/v44.jpg" alt="App Library of v44"><br>**v44 Classic** | <img src="screenshots/v17.jpg" alt="Library of v17"><br>**Quest v17** |
+| <img src="screenshots/v1.jpg" alt="Library of v1"><br>**Quest v1** | <img src="screenshots/rift.jpg" alt="Rift Core 2.0 with its Dash"><br>**Rift Core 2.0 (Dash)** |
+| <img src="screenshots/oculus-home.jpg" alt="Oculus Home 1.0"><br>**Oculus Home 1.0** | <img src="screenshots/v57-library.jpg" alt="App Library of v57"><br>**v57 App Library** |
 
-## What's New in v13
+<p align="center"><img src="screenshots/in-game.jpg" width="75%" alt="The SteamVR menu open inside a running VR game"><br><b>The menu inside a running game</b> (a small test game), without patching it</p>
 
-> **After updating, Metulas runs its setup once more**, also if you already did the old one. Your account and settings stay.
+## What's New in v14
 
-- **The real SteamVR menu**
-  - SteamVR now runs Valve's own pages, taken from the Steam Frame's software, instead of a remake: Home, Library, Downloads, Media, Settings, Quick Settings, notifications, the keyboard, floating and resizable windows, sounds and animations. Your Quest apps are the games in it.
-  - The real **Now Playing** page opens when you leave a game: resume, per-game video settings, notes, exit.
-  - Steam Frame controllers, SteamVR's room setup and its purple passthrough look.
-- **New menu: v50 (2023).** The classic v41 layout with round buttons, plus v57's teal colours, sounds, cursor and animations. That makes **8 menus**.
-- **A new setup, and the original ones**
-  - A simple first setup (account, permissions, which menu), then the setup of the headset you chose, with its original films, music and words, on a big curved screen.
-  - Do it again any time: **Settings → Power → Redo Setup** starts right at the choice of the menu.
-- **Patch a game without changing it (new, experimental)**
-  - **Menu over the game** opens Metulas in a window over a running game. The game isn't modified or reinstalled, so online servers see the original. It needs Horizon OS v69 or newer, doesn't include field of view or world scale, and may not work in every game. You can turn it off per game.
-  - **Full patch** is the old way: menu, field of view and world scale inside the game. This reinstalls the game, and some online games refuse changed games or ban accounts.
-  - Both are in the cogwheel menu (SteamVR) and in the **…** menu of an app in every other version.
-- **Boundaries per version.** Metulas can draw its own boundary in the look of the menu you use: v1, v17, v44, v50, v57, Rift and SteamVR each have their own. Your headset's own boundary stays on.
-- **Store, Media and Downloads**
-  - The Store opens right away and loads SideQuest and itch.io at the same time. For apps sold by Meta it opens the page in the Meta Store.
-  - Media plays, shares and deletes your recordings. Downloads can be paused, resumed, cancelled and installed.
-- **Desktop.** Show your PC's screen in VR through the PC's browser, without installing anything on it.
-- **Faster.** Menus redraw with far less work, and dragging and resizing windows is smooth.
-- **Phone / VR Box.** New controls and rebuilt hand tracking.
+> **One APK, and Metulas' own boundary.** There is one `Metulas.apk` for every headset and phone. Your headset's own boundary is **off** while Metulas, or a game inside it, is open: Metulas draws its own, in the look of the menu you use. You start with a circle around you. Draw your room in the menu's Settings (Boundary, Guardian or Room Setup, depending on the version) before you walk around. Games that open as their own app still use the headset's boundary.
+
+- **VR games always open inside Metulas, with the full menu in the game.** No patching, and no question first.
+  - The menu in the game is now the real one of your version, also in SteamVR.
+  - **32-bit games** work too. Metulas brings a small second app for them and asks once before it is installed.
+  - Games that check that they are the original, like Gorilla Tag, open normally as their own app, with your account and your saves. Metulas tells you so first. Start them from Metulas, and the Meta button still opens its menu.
+- **Walk through the menus with the joystick**, and press **A** to choose.
+- **A real field of view.** The setting now zooms like in a PC game instead of adding a black border. Field of view and world scale are in the game's Video settings.
+- **Photos and videos from a game show the menu too**, and carry the game's name.
+- **Desktop:** sharing your PC's screen stays on when you go to another window.
+- **v50** has the cursor, the sounds and a rounder dock like the original.
+- **Fixed:** the menu after you quit a game (the SteamVR menu stayed away or did not react), the v57 bar that covered Resume and Quit, the keyboard in Metulas' own windows, the camera page, and games that crashed at the start.
+- **New and still being tested:** hand tracking in games inside Metulas, and the headset as Bluetooth mouse and keyboard for your PC. Tell me in the [issues](https://github.com/stormwiwormPI/Metulas/issues) if they don't work for you.
+
+<details>
+<summary><b>What came with v13 and v13.1</b></summary>
+
+- **The real SteamVR menu:** Valve's own pages from the Steam Frame's software instead of a remake, with Steam Frame controllers, SteamVR's room setup and its sounds and animations. Your Quest apps are the games in it.
+- **New menu: v50**, which makes 8 menus.
+- **A new setup, and the original ones** with their films, music and words. Do it again any time: **Settings → Power → Redo Setup**.
+- **The menu inside games, without patching.** A game that opens inside Metulas has its own saves there.
+- **One app for headsets and phones.** On a phone, VR games open inside Metulas too, with the phone as the headset.
+- **Boundaries per version**, a faster Store, Media and Downloads, and the PC's screen in VR through the PC's browser.
+- **v13.1:** no more crash at the start on some headsets (mostly Quest 3S), and changing the menu version no longer closes Metulas.
+
+</details>
 
 ## What It Can Do
 
@@ -42,7 +53,7 @@ Made by **stormie** (`@s.edits.storm` on TikTok)
 - **Universal Menu & Multi-Era Shells:** Switch between 8 VR menus with era-accurate sounds, cursors, notifications, keyboards, controllers, and in-game overlays.
 - **Multi-Account & Profile:** Up to 4 isolated local headset accounts with Display Name, `@username`, Bio, Profile Photo, customizable 3D Meta Avatar (32 presets with live mirror preview), and per-account App Sharing.
 - **Store (SideQuest + itch.io):** Browse Games, Apps, Entertainment, Homes, itch.io, and Wishlist with live search, voice search, filter sidebar, full hero backdrop product pages, and direct background APK installation.
-- **App Library & Experimental Patching:** App tiles with cached 16:9 banners, active-game blue ring highlight, custom thumbnail replacement & revert, sorting & filtering, **Patch game** (menu over the game, or a full patch with one-tap **Unpatch**), and in-VR keyboard & voice search.
+- **App Library:** App tiles with cached 16:9 banners, active-game blue ring highlight, custom thumbnail replacement & revert, sorting & filtering, and in-VR keyboard & voice search. VR games open inside Metulas, with the menu in the game.
 - **People, Messaging & HD VR Calls:** Unique `@username` registry, global user discovery, synced profile photos, live Messaging across Quest, Rift, and SteamVR menus, persistent background **24 kHz HD** Party & Messenger calls (P2P + relay fallback), live Screen Sharing, group links, and Invite to Game.
 - **Quick Settings, Voice Commands & Settings:** Real hardware brightness & volume sliders, system-wide **Mute Microphone**, headset & controller battery, **Voice Commands**, Switch View (Near/Far), Passthrough (color or greyscale), Night Display, Do Not Disturb, Photo/Video capture (with mic audio), Hand Tracking, **Menu Version**, **Redo Setup**, **Adjust Height**, real `72–120 Hz` refresh rate, Date & Time, Accessibility, and **Manage Storage** breakdown.
 - **Files, Browser (with 6DoF WebXR) & Camera:** Native Files views with APK install & `⋮` menus, Browser with spatial audio, Private Mode, RFC 5987 download naming, and 6DoF WebXR support, plus photo/video capture saved to `Oculus/Screenshots` and `Oculus/VideoShots`.
@@ -60,6 +71,13 @@ Made by **stormie** (`@s.edits.storm` on TikTok)
    adb shell appops set com.stormwiwormpi.metulas WRITE_SETTINGS allow
    adb shell pm grant com.stormwiwormpi.metulas android.permission.READ_LOGS
    ```
+4. *(Optional)* For games that open as their own app: a 3D still of the game around the menu instead of your room. Run this once after each restart of the headset:
+   ```bash
+   adb shell 'CLASSPATH=$(pm path com.stormwiwormpi.metulas | cut -d: -f2) setsid app_process /system/bin com.stormwiwormpi.metulas.WindowServer >/dev/null 2>&1 </dev/null &'
+   ```
+   This starts a small helper with ADB's rights, which only Metulas can talk to. It takes a picture of the screen when you press the Meta button, and opens normal apps in Metulas' windows. The picture stays in memory.
+
+Updating from v12 or v13 keeps your data. Coming from v12, Metulas runs its new setup once.
 
 ## Credits
 
