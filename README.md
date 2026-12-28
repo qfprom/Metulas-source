@@ -75,7 +75,7 @@ Made by **stormie** (`@s.edits.storm` on TikTok)
    ```bash
    adb shell 'CLASSPATH=$(pm path com.stormwiwormpi.metulas | cut -d: -f2) setsid app_process /system/bin com.stormwiwormpi.metulas.WindowServer >/dev/null 2>&1 </dev/null &'
    ```
-   This starts a small helper with ADB's rights, which only Metulas can talk to. It takes a picture of the screen when you press the Meta button, and opens normal apps in Metulas' windows. The picture stays in memory.
+   This starts a small helper with ADB's rights, which only Metulas can talk to. While a game runs that opens as its own app, it keeps small pictures of the directions you look in, and one more when you press the Meta button, so that the paused game stands all around you. It also opens normal apps in Metulas' windows. The pictures stay in the headset's memory and are never saved or sent.
 
 Updating from v12 or v13 keeps your data. Coming from v12, Metulas runs its new setup once.
 
