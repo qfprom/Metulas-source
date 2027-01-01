@@ -1,5 +1,5 @@
-// FUN_0014a984, part a: direct touch (0014e3a0..0014fdxx, 001512e4..00151344).
-// Complete. Not compiled, not run.
+// fn_0014a984, part a: direct touch (0014e3a0..0014fdxx, 001512e4..00151344).
+// Complete. Compiled, not run.
 #include "0014a984_frame.h"
 
 extern Vec3    g_001ce588[2];          // push-back of each drawn hand: normal * depth, 0 = none

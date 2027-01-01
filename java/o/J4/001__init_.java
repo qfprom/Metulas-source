@@ -363,7 +363,7 @@ public J4(Activity activity, J4 previous) {
         }
         setupEdit.commit();
     }
-    this.r = Math.max(0, Math.min(7, P2.w(prefs) ? 0 : prefs.getInt("menu_ver", 0)));
+    this.r = J4.questMenu(P2.w(prefs) ? 0 : prefs.getInt("menu_ver", 0));
     this.P4();
     V4 soundPlayer = new V4(activity, this.r);
     this.Y0 = soundPlayer;
@@ -492,10 +492,10 @@ public J4(Activity activity, J4 previous) {
     try {
         if (Build.VERSION.SDK_INT < 33) {
             activity.registerReceiver(this.g4, packageFilter);
-            activity.registerReceiver(this.h4, new IntentFilter("com.stormwiwormpi.metulas.INSTALL_STATUS"));
+            activity.registerReceiver(this.h4, new IntentFilter("com.claude.metaulas.INSTALL_STATUS"));
         } else {
             activity.registerReceiver(this.g4, packageFilter, 2);
-            activity.registerReceiver(this.h4, new IntentFilter("com.stormwiwormpi.metulas.INSTALL_STATUS"), 2);
+            activity.registerReceiver(this.h4, new IntentFilter("com.claude.metaulas.INSTALL_STATUS"), 2);
         }
     } catch (Throwable ex) {
     }
@@ -505,7 +505,7 @@ public J4(Activity activity, J4 previous) {
     this.C1 = z5.A(activity, "fonts_v57/OptimisticText-Medium.ttf");
     this.D1 = z5.A(activity, "fonts_v57/OptimisticText-Bold.ttf");
     SharedPreferences prefsAgain = this.a1;
-    this.r = Math.max(0, Math.min(7, P2.w(prefsAgain) ? 0 : prefsAgain.getInt("menu_ver", 0)));
+    this.r = J4.questMenu(P2.w(prefsAgain) ? 0 : prefsAgain.getInt("menu_ver", 0));
     V4 soundPlayerAgain = this.Y0;
     int version = this.r;
     soundPlayerAgain.getClass();

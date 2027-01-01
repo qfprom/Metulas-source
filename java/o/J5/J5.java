@@ -142,7 +142,7 @@ public final class J5 {
                                     token = d2.m.nextLong();
                                 } while (token == 0L);
                                 try {
-                                    menu.X0.grantUriPermission(targetPackage, Uri.parse("content://com.stormwiwormpi.metulas.windows/steam"), 1);
+                                    menu.X0.grantUriPermission(targetPackage, Uri.parse("content://com.claude.metaulas.windows/steam"), 1);
                                 } catch (Throwable ignored) {
                                 }
                                 d2.q = SystemClock.uptimeMillis();

@@ -9,7 +9,7 @@
 #include <GLES2/gl2ext.h>
 #include <map>
 
-GLuint fn_0015f970(const char* vs, const char* fs);
+GLuint fn_0015f970_linkProgram(const char* vs, const char* fs);
 extern PFNGLFRAMEBUFFERTEXTURE2DMULTISAMPLEEXTPROC  g_001c0410;
 extern PFNGLRENDERBUFFERSTORAGEMULTISAMPLEEXTPROC   g_001c0418;
 extern int g_001c042c;                          // MSAA samples
@@ -64,7 +64,7 @@ extern bool   g_001bbdf4[2];                                                    
 bool fn_001753b4(unsigned eye, int w, int h) {
     if (g_001bbdb0) return false;
     if (g_001bbdac == 0) {
-        const GLuint p = fn_0015f970(kFovWarpVS, kFovWarpFS);
+        const GLuint p = fn_0015f970_linkProgram(kFovWarpVS, kFovWarpFS);
         GLint ok = 0;
         if (p) {
             glGetProgramiv(p, GL_LINK_STATUS, &ok);

@@ -3,7 +3,7 @@
 // Suggested name: startRecording. Class, not J4 field: o.J4.
 public final void w7() {
     CaptureService.D = new p3(this, 0);
-    Intent intent = new Intent(this.X0, CaptureService.class).setAction("com.stormwiwormpi.metulas.REC_START").putExtra("code", CaptureService.B).putExtra("data", CaptureService.C);
+    Intent intent = new Intent(this.X0, CaptureService.class).setAction("com.claude.metaulas.REC_START").putExtra("code", CaptureService.B).putExtra("data", CaptureService.C);
     this.X0.startForegroundService(intent);
     this.Y0.f(1.0f, "VideoRecord.ogg", false);
     this.R4(1);

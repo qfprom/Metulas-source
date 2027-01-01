@@ -67,7 +67,7 @@ public final class t {
     /** Installers that count as a known source (this app included). */
     public static final String[] p = {
         "com.oculus.ocms", "com.oculus.store", "com.oculus.horizon", "com.android.vending",
-        "com.meta.store", "com.oculus.updater", "com.stormwiwormpi.metulas"
+        "com.meta.store", "com.oculus.updater", "com.claude.metaulas"
     };
     /** Per thread: HTTP status of the last download, 0 when it failed. Supplier is class l. */
     public static final ThreadLocal q = ThreadLocal.withInitial(new l());

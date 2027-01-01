@@ -407,11 +407,11 @@ public final class CaptureService extends Service {
         if (intent == null) {
             return 2;
         }
-        if ("com.stormwiwormpi.metulas.REC_STOP".equals(intent.getAction())) {
+        if ("com.claude.metaulas.REC_STOP".equals(intent.getAction())) {
             f();
             return 2;
         }
-        if (!"com.stormwiwormpi.metulas.REC_START".equals(intent.getAction())) {
+        if (!"com.claude.metaulas.REC_START".equals(intent.getAction())) {
             return 2;
         }
         int code = intent.getIntExtra("code", 0);

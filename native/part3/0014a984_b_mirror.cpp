@@ -1,5 +1,5 @@
-// FUN_0014a984, part b: the mirror as an object: hover, click, grab, carry, release (0014f620..0014f808, 0014f80c..0014fae0,
-// 00150168..00150364). Complete. Not compiled, not run.
+// fn_0014a984, part b: the mirror as an object: hover, click, grab, carry, release (0014f620..0014f808, 0014f80c..0014fae0,
+// 00150168..00150364). Complete. Compiled, not run.
 // Placing of the glass and the ray test: 00166c08 and 001687ac in part 2.
 #include "0014a984_frame.h"
 

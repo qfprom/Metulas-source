@@ -75,7 +75,7 @@ public final class PartyService extends Service {
                 partyService.d(false);
                 return;
             }
-            Intent intent = new Intent(context.getApplicationContext(), PartyService.class).setAction("com.stormwiwormpi.metulas.PARTY_ENSURE");
+            Intent intent = new Intent(context.getApplicationContext(), PartyService.class).setAction("com.claude.metaulas.PARTY_ENSURE");
             Context context2 = context.getApplicationContext();
             context2.startForegroundService(intent);
         } catch (Throwable ignored) {

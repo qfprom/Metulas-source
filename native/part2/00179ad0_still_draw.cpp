@@ -17,13 +17,13 @@ extern GLuint g_001ce9c8[2];                    // cube map per eye
 extern bool   g_001ce9ec;                       // surroundings are complete
 extern float  g_001ce9f0;                       // their fade-in
 extern Quat   g_001ce9f4;                       // their heading
-GLuint fn_0015f970(const char* vs, const char* fs);
+GLuint fn_0015f970_linkProgram(const char* vs, const char* fs);
 
 // @00179ad0  Brightness is 80 % of the game picture. Both parts turn with the head but do not move with it.
 void fn_00179ad0(unsigned eye, const XrView* view) {
     if (!g_001cf070 || !g_001cf084 || g_001cf068[eye] == 0) return;
     if (g_001cf03c == 0) {
-        g_001cf03c = fn_0015f970(kStillVS, kStillFS);
+        g_001cf03c = fn_0015f970_linkProgram(kStillVS, kStillFS);
         g_001cf058 = glGetUniformLocation(g_001cf03c, "uVP");
         g_001cf05c = glGetUniformLocation(g_001cf03c, "uTex");
         g_001cf060 = glGetUniformLocation(g_001cf03c, "uDim");
@@ -53,7 +53,7 @@ void fn_00179ad0(unsigned eye, const XrView* view) {
     glDisable(GL_CULL_FACE);
     glActiveTexture(GL_TEXTURE0);
     if (g_001ce9d8 == 0) glGenVertexArrays(1, &g_001ce9d8);
-    if (g_001ce9e4 == 0) g_001ce9e4 = fn_0015f970(kAroundVS, kAroundFS);
+    if (g_001ce9e4 == 0) g_001ce9e4 = fn_0015f970_linkProgram(kAroundVS, kAroundFS);
 
     // Surroundings: one triangle over the whole eye; black while they are not complete
     const Quat a = mul(conj(g_001ce9f4), look);

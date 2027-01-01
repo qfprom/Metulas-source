@@ -1,24 +1,18 @@
 // Draw helpers used by the eye passes.
-//   FUN_00188400  pivotMatrix           (rotate about a pivot, then move)
-//   FUN_00188634  drawMediaQuad         (video or picture that lies in a hole of a panel)
-//   FUN_001898c4  beginHandProgram
-//   FUN_00189c40  drawHandMesh
+//   fn_00188400  pivotMatrix           (rotate about a pivot, then move)
+//   fn_00188634  drawMediaQuad         (video or picture that lies in a hole of a panel)
+//   fn_001898c4  beginHandProgram
+//   fn_00189c40  drawHandMesh
 
-#include <GLES3/gl3.h>
+#include "../part2/hand_state.h"
 #include <GLES2/gl2ext.h>
-#include <cstdint>
 
-struct Vec3 { float x, y, z; };
-struct Quat { float x, y, z, w; };
-
-extern float    g_001c0d08;   // settings[42] of Java frame(FF)[F: a float whose integer value is a bit field
-extern uint8_t  g_001c0d58;   // 1 = OpenXR, 0 = phone / VR box
-extern uint8_t  g_001c0490;   // 1 = the eye swapchain is GL_SRGB8_ALPHA8 (0x8c43)
+extern bool g_001c0d58;       // OpenXR headset; false: phone or VR box
 
 // @00188400  out = T(pivot + move) * R(q) * T(-pivot), column-major.
 // The original multiplies out three full 4x4 matrices; the terms with 0 are left out here.
-// Used by FUN_0017a184 for the moving parts of the controller model (stick, trigger, buttons).
-void FUN_00188400(Vec3 pivot, Quat q, Vec3 move, float* out) {
+// Used by fn_0017a184 for the moving parts of the controller model (stick, trigger, buttons).
+void fn_00188400(Vec3 pivot, Quat q, Vec3 move, float* out) {
     const float r[3][3] = {
         {1 - 2 * (q.y * q.y + q.z * q.z), 2 * (q.x * q.y - q.z * q.w),     2 * (q.x * q.z + q.y * q.w)},
         {2 * (q.x * q.y + q.z * q.w),     1 - 2 * (q.x * q.x + q.z * q.z), 2 * (q.y * q.z - q.x * q.w)},
@@ -46,8 +40,8 @@ extern GLuint  g_001ce08c;      // VAO of the flat quad (6 vertices)
 extern GLuint  g_001ce094;      // VAO of the curved quad (0xd8 = 216 vertices)
 extern GLuint  g_001cdfd0;      // panel program, made current again at the end
 
-// @00188634  (caller: FUN_0017aea8, twice)
-void FUN_00188634(float uvX, float uvY, float alpha, const float* vp, const float* model, bool curved) {
+// @00188634  (caller: fn_0017aea8, twice)
+void fn_00188634(float uvX, float uvY, float alpha, const float* vp, const float* model, bool curved) {
     const int kind = g_001ce8a4;
     const GLuint prog = g_001ce3a8[kind == 2];
     glUseProgram(prog);
@@ -77,7 +71,7 @@ void FUN_00188634(float uvX, float uvY, float alpha, const float* vp, const floa
     glUseProgram(g_001cdfd0);
 }
 
-// Hand program g_001ce16c; the locations are read in FUN_00148e48.
+// Hand program g_001ce16c; the locations are read in fn_00148e48.
 extern GLuint g_001ce16c;
 extern GLint g_001ce170;  // uVP
 extern GLint g_001ce174;  // uJ  (26 joint matrices)
@@ -95,12 +89,12 @@ extern GLint g_001ce1a0;  // uHandOfs
 extern GLint g_001ce1a4;  // uClipPlane
 extern GLint g_001ce1a8;  // uRiftBlue
 extern GLint g_001ce1ac;  // uSrgb
-extern float g_001ce588[2][3];  // offset per hand
-extern float g_001ce5b8[2][4];  // clip plane per hand
+extern Vec3 g_001ce588[2];      // offset per hand (direct touch)
+extern Vec4 g_001ce5b8[2];      // clip plane per hand
 
-// @001898c4  (callers: FUN_0017d724, FUN_0017ddfc, FUN_0017e174)
-//   light >= 0.5 picks the lighter set of colours. FUN_0018a3a0 passes 1.0 when the phone camera is the background.
-void FUN_001898c4(Vec3 eye, float alpha, float light, const float* vp) {
+// @001898c4  (callers: fn_0017d724, fn_0017ddfc, fn_0017e174)
+//   light >= 0.5 picks the lighter set of colours. fn_0018a3a0 passes 1.0 when the phone camera is the background.
+void fn_001898c4(Vec3 eye, float alpha, float light, const float* vp) {
     glUseProgram(g_001ce16c);
     glUniformMatrix4fv(g_001ce170, 1, GL_FALSE, vp);
     glUniform3f(g_001ce178, eye.x, eye.y, eye.z);
@@ -138,24 +132,13 @@ void FUN_001898c4(Vec3 eye, float alpha, float light, const float* vp) {
     glEnable(GL_CULL_FACE);
 }
 
-// Hand mesh: left g_001c30f8, right g_001c43b8 (stride 0x12c0).
-struct HandMesh {
-    uint64_t handTracker;       // 0000 XrHandTrackerEXT
-    GLuint   vao;               // 0008
-    GLuint   vbo, ibo;          // 000c UNSURE
-    int32_t  indexCount;        // 0014
-    uint8_t  pad[0x1268];       // 0018
-    float    fade[4];           // 1280
-    float    pinch[4];          // 1290
-};
-
-// @00189c40  `inflate` is 0.0015 (live hands, FUN_0017d724) or 0.0025 (FUN_0017ddfc): width of the outline in metres.
-void FUN_00189c40(float inflate, const HandMesh* h, const float* jointMatrices, uint32_t hand) {
+// @00189c40  `inflate` is 0.0015 (live hands, fn_0017d724) or 0.0025 (fn_0017ddfc): width of the outline in metres.
+void fn_00189c40(float inflate, const HandModel* h, const float* jointMatrices, int hand) {
     glUniformMatrix4fv(g_001ce174, 26, GL_FALSE, jointMatrices);
-    glUniform4f(g_001ce188, h->fade[0], h->fade[1], h->fade[2], h->fade[3]);
-    glUniform4f(g_001ce18c, h->pinch[0], h->pinch[1], h->pinch[2], h->pinch[3]);
-    glUniform3f(g_001ce1a0, g_001ce588[hand][0], g_001ce588[hand][1], g_001ce588[hand][2]);
-    glUniform4fv(g_001ce1a4, 1, g_001ce5b8[hand]);
+    glUniform4f(g_001ce188, h->cuff.x, h->cuff.y, h->cuff.z, h->cuff.w);
+    glUniform4f(g_001ce18c, h->pinchPoint.x, h->pinchPoint.y, h->pinchPoint.z, h->pinchStrength);
+    glUniform3f(g_001ce1a0, g_001ce588[hand].x, g_001ce588[hand].y, g_001ce588[hand].z);
+    glUniform4fv(g_001ce1a4, 1, &g_001ce5b8[hand].x);
     glBindVertexArray(h->vao);
 
     // 1: depth only, 2: hand colour, 3: outline from the inflated back faces.

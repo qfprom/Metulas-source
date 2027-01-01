@@ -53,7 +53,7 @@ public final class e1 extends Instrumentation {
             c(game.a, pkg, intent.getStringExtra("metulas_game_cls")));
         ComponentName asked = new ComponentName(pkg, intent.getStringExtra("metulas_game_cls"));
         intent.setComponent(asked);
-        if (intent.getAction() == null || intent.getAction().equals("com.stormwiwormpi.metulas.GAME")) {
+        if (intent.getAction() == null || intent.getAction().equals("com.claude.metaulas.GAME")) {
             intent.setAction("android.intent.action.MAIN");
         }
         for (String extra : new String[] {
@@ -180,7 +180,7 @@ public final class e1 extends Instrumentation {
         try {
             if (f1.d == null) {
                 String libDir = intent.getStringExtra("metulas_game_libs");
-                if ("com.stormwiwormpi.metulas.games32".equals(this.a.getPackageName())) {
+                if ("com.claude.metaulas.games32".equals(this.a.getPackageName())) {
                     // The 32-bit helper app prepares the libraries itself.
                     File libFolder = new File(f1.k(this.a, pkg), "lib");
                     if ((!libFolder.isDirectory() && !libFolder.mkdirs()) || !f1.o(this.a, pkg, libFolder)) {

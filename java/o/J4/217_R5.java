@@ -52,7 +52,7 @@ public final void R5(String key) {
             this.R4(this.N3);
             return;
         case "menu_ver":
-            this.r = a.b(this.a1, "menu_ver", 0, 7, 0);
+            this.r = J4.questMenu(a.b(this.a1, "menu_ver", 0, 7, 0));
             V4 sounds = this.Y0;
             int theme = this.r;
             sounds.getClass();

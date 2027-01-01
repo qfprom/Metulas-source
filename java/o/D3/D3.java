@@ -60,7 +60,7 @@ public final class D3 implements Runnable {
                         if (thes != null && !thes.h) {
                             Activity activity = thet.f;
                             if (f1.j(activity, thes)) {
-                                if ((f1.m(activity) != 0 || f1.q(activity)) && thet.t((f1.q(activity) ? new Intent("com.stormwiwormpi.metulas.GAME").setClassName("com.stormwiwormpi.metulas.games32", HostActivity.class.getName()).addCategory("com.oculus.intent.category.VR") : new Intent("com.stormwiwormpi.metulas.GAME").setClass(activity, HostActivity.class).addCategory("com.oculus.intent.category.VR")).addFlags(0x30030000))) {
+                                if ((f1.m(activity) != 0 || f1.q(activity)) && thet.t((f1.q(activity) ? new Intent("com.claude.metaulas.GAME").setClassName("com.claude.metaulas.games32", HostActivity.class.getName()).addCategory("com.oculus.intent.category.VR") : new Intent("com.claude.metaulas.GAME").setClass(activity, HostActivity.class).addCategory("com.oculus.intent.category.VR")).addFlags(0x30030000))) {
                                     flag4 = true;
                                     break L112;
                                 }

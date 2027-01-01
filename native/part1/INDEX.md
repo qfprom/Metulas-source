@@ -91,7 +91,7 @@ Addresses are Ghidra addresses (file address + 0x100000). Every function of the 
 | 00148e48 | initHandTracking | hand trackers, hand meshes, hand poses | `00148e48_hands_init.cpp` | written |
 | 0014a1c0 | initPhoneHands | hand meshes for the phone camera hands | `00148e48_hands_init.cpp` | written |
 | 0014a418 | readHeadSensor | head rotation from the phone sensor | `0013f804_jni_phone.cpp` | written |
-| 0014a984 | frameHeadset | one frame on a headset | `../part3/0014a984_xr_frame.cpp` | done by part 3, condensed |
+| 0014a984 | frameHeadset | one frame on a headset | `../part3/0014a984_frame_headset.cpp` | done by part 3, condensed |
 | 00156c3c | framePhone | one frame on phone, tablet or VR box | `00156c3c_frame_phone.cpp` | written |
 | 0015d590 | recorder | opens or closes the surface of the video encoder | `001445c8_egl_session.cpp` | written |
 | 0015d7f0 | readPack | reads one file of m.pak, opens the pack once | `0015d7f0_asset_pack.cpp` | written |
@@ -192,7 +192,7 @@ Metres, multiplied by the anchor scale, in the axes of the anchor. near = frame[
 
 ## Slots of Java frame(dt, yaw) used in this part
 
-0 home visible, 2 panel 0, 3 dock, 4 main window, 5 recentre counter, 6 pointer on, 7 keyboard, 11 and 12 side windows, 13 environment, 14 environment picture, 19 to 21 window size command (counter, panel, scale), 24 far distance, 25 strip 6, 27 extra eye height, 28 two-window layout, 42 theme bits, 44 start scene, 45 eased value of the start scene, 46 strip 7, 47 world scale, 48 field of view factor. The full table is in `../part3/0014a984_xr_frame.cpp`.
+0 home visible, 2 panel 0, 3 dock, 4 main window, 5 recentre counter, 6 pointer on, 7 keyboard, 11 and 12 side windows, 13 environment, 14 environment picture, 19 to 21 window size command (counter, panel, scale), 24 far distance, 25 strip 6, 27 extra eye height, 28 two-window layout, 42 theme bits, 44 start scene, 45 eased value of the start scene, 46 strip 7, 47 world scale, 48 field of view factor. The full table is in `../part3/0014a984_frame_headset.cpp`.
 
 ## Redacted places
 

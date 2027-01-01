@@ -18,7 +18,7 @@ public final class ApkProvider extends ContentProvider {
 
     // Address of a file for the installer. Suggested name: uriFor.
     public static Uri a(File file) {
-        return new Uri.Builder().scheme("content").authority("com.stormwiwormpi.metulas.apk")
+        return new Uri.Builder().scheme("content").authority("com.claude.metaulas.apk")
                 .path(file.getAbsolutePath()).build();
     }
 

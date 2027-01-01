@@ -495,7 +495,7 @@ public final class W3 implements Runnable {
                 last = now;
                 if (server.b == null || !server.b.isBinderAlive()) {
                     server.a = WindowServer.F.getPackageManager()
-                        .getPackageUid("com.stormwiwormpi.metulas", 0);
+                        .getPackageUid("com.claude.metaulas", 0);
                     server.h();
                 }
             } catch (Throwable t) {

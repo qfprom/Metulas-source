@@ -1,7 +1,7 @@
-// Shared declarations for the translation of FUN_0014a984 (one frame on the OpenXR headset).
+// Shared declarations for the translation of fn_0014a984 (one frame on the OpenXR headset).
 //
 // The binary has ONE function. Here it is divided into several files; the division and the struct FrameLocals
-// (local variables that more than one file needs) are ours. The order of the calls is in 0014a984_xr_frame.cpp.
+// (local variables that more than one file needs) are ours. The order of the calls is in 0014a984_frame_headset.cpp.
 #pragma once
 #include <algorithm>
 #include <cstdlib>
@@ -184,12 +184,18 @@ bool  fn_00168ab4(Vec3* centre, Quat* rot, float* outerW, float* outerH, float* 
 void  fn_00168e98(Panel*);  void fn_00168f84(int panel, const HomePose*);
 Vec3  fn_001689bc(unsigned side, int joint);
 void  fn_001660bc(float w, float h, unsigned panel);  bool fn_001662e4(XrTime);
-Quat  fn_0013bf08(Quat a, Quat b, float t);                                   // nlerp on the short way
-double fn_00144234();                                                         // ms, monotonic
+// @0013bf08 nlerp on the short way (also static in part1/00137e30_environment.cpp)
+inline Quat fn_0013bf08(Quat a, Quat b, float k) {
+    if (a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w < 0) b = {-b.x, -b.y, -b.z, -b.w};
+    const Quat r = {a.x + k * (b.x - a.x), a.y + k * (b.y - a.y), a.z + k * (b.z - a.z), a.w + k * (b.w - a.w)};
+    const float l = sqrtf(r.x * r.x + r.y * r.y + r.z * r.z + r.w * r.w);
+    return {r.x / l, r.y / l, r.z / l, r.w / l};
+}
+inline double fn_00144234() { return nowMs(); }                               // @00144234 ms, monotonic
 
 // ---------------------------------------------------------------------------------------------------------
 // The pieces of 0014a984, in the order of their use
-void a984_rebuildSwapchains();                       // xr_frame
+void a984_rebuildSwapchains();                       // frame_headset
 void a984_debugProperties();                         // e
 void a984_input(FrameLocals&);                       // e
 void a984_javaFrame(FrameLocals&);                   // e

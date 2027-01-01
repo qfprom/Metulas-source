@@ -85,7 +85,7 @@ void fn_0015fb0c_buildCurvedStrip(float* out) {
 
 // @0015fa44  Guardian program and buffer.
 extern GLuint g_001cf1dc, g_001cf1e0, g_001cf1e4;  extern int g_001cf14c;
-static void createGuardianProgram() {
+void fn_0015fa44() {
     if (g_001cf1dc) return;
     g_001cf1dc = fn_0015f970_linkProgram(SH_11937b, SH_1161f1);
     glGenVertexArrays(1, &g_001cf1e0); glGenBuffers(1, &g_001cf1e4);
@@ -125,7 +125,7 @@ void fn_00145a88_createPrograms() {
     p = g_001ce02c = fn_0015f970_linkProgram(SH_118b34, SH_10e9a0);
     g_001ce030 = loc(p, "uScale"); g_001ce034 = loc(p, "uTex"); g_001ce038 = loc(p, "uSrgb");
     g_001ce03c = fn_0015f970_linkProgram(SH_10f6d8, SH_118f65);
-    createGuardianProgram();
+    fn_0015fa44();
 
     // layers: one fragment shader body with two headers (LAYER_SAMPLER, LAYER_READ)
     std::string ext = std::string(SH_1102fa) + SH_117cd8, flat = std::string(SH_11617c) + SH_117cd8;

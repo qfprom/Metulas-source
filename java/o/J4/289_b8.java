@@ -4,7 +4,7 @@
 // Suggested name: toggleRecording
 public final void b8() {
     if (CaptureService.y) {
-        X0.startService(new Intent(X0, CaptureService.class).setAction("com.stormwiwormpi.metulas.REC_STOP"));
+        X0.startService(new Intent(X0, CaptureService.class).setAction("com.claude.metaulas.REC_STOP"));
         Y0.f(1.0f, "VideoStop.ogg", false);
     } else if (c1.s) {
         c1.g();

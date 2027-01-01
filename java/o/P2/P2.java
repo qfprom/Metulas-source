@@ -789,7 +789,7 @@ public final class P2 {
             Bitmap bitmap;
             int n6;
             RectF rectF2;
-            for (int i2 = 0; i2 < 8; i2++) {
+            for (int i2 = 0; i2 < J4.N9.length; i2++) {
                 z4 thez4 = J4.M9[J4.N9[i2]];
                 float left = a.l(f, 20.0f, (float) (i2 % 4), 72.0f);
                 float top = a.l(f2, 20.0f, (float) (i2 / 4), 248.0f);

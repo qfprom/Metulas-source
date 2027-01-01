@@ -13,7 +13,7 @@ public final int u3() {
     }
     String homeEnv = this.a1.getString("home_env", "desert");
     for (int i = 0; i < s3(); i++) {
-        if (t3(i).equals(homeEnv)) {
+        if ((i < 7 || i >= 12) && t3(i).equals(homeEnv)) { // LEFT OUT: the homes 7 to 11
             return i;
         }
     }

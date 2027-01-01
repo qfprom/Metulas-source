@@ -77,7 +77,7 @@ public final class d2 {
         } while (ticket == 0L);
         n = ticket;
         try {
-            shell.X0.grantUriPermission(game, Uri.parse("content://com.stormwiwormpi.metulas.windows/steam"), 1);
+            shell.X0.grantUriPermission(game, Uri.parse("content://com.claude.metaulas.windows/steam"), 1);
         } catch (Throwable error) {
             Log.w("Metulas", "steam: ".concat(String.valueOf(error)));
         }

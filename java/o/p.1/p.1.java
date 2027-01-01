@@ -62,8 +62,8 @@ public final /* synthetic */ class p implements Runnable {
                 }
                 if (!phone && f1.c(activity, pkg)) {
                     if (f1.i(activity)) { // i: the helper app for 32 bit games is there
-                        intent = new Intent("com.stormwiwormpi.metulas.GAME")
-                                .setClassName("com.stormwiwormpi.metulas.games32", HostActivity.class.getName())
+                        intent = new Intent("com.claude.metaulas.GAME")
+                                .setClassName("com.claude.metaulas.games32", HostActivity.class.getName())
                                 .addCategory("com.oculus.intent.category.VR")
                                 .putExtra("metulas_game", pkg)
                                 .putExtra("metulas_game_cls", component.getClassName())
@@ -83,7 +83,7 @@ public final /* synthetic */ class p implements Runnable {
                                     Thread.sleep(50L);
                                 }
                             }
-                            intent = new Intent("com.stormwiwormpi.metulas.GAME")
+                            intent = new Intent("com.claude.metaulas.GAME")
                                     .setClass(activity, HostActivity.class)
                                     .addCategory("com.oculus.intent.category.VR")
                                     .putExtra("metulas_game", pkg)

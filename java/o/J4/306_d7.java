@@ -496,13 +496,13 @@ public final float d7(Canvas canvas, String pageId, float left, float right, flo
             break;
         }
         case "menu_ver": {
-            // Menu version (8 cards from J4.M9 in the order J4.N9)
+            // Menu version (cards from J4.M9 in the order J4.N9)
             float maxWidth6 = right - left;
             f8(canvas, "Switch between authentic Meta Quest firmware UI versions \u2014 applies live to Home and to the menu in games", left, y + 34.0f, 21.0f, this.h, this.z1, Paint.Align.LEFT, maxWidth6);
             float y36 = y + 66.0f;
             int n12 = this.r;
             float x19 = (maxWidth6 - (float) 3 * 14.0f) / (float) 4;
-            for (int i2 = 0; i2 < 8; i2++) {
+            for (int i2 = 0; i2 < J4.N9.length; i2++) {
                 z4 objz4 = J4.M9[J4.N9[i2]];
                 float x20 = a.l(x19, 14.0f, (float) (i2 % 4), left);
                 float y37 = (float) (i2 / 4) * 270.0f + y36;

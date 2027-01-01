@@ -250,7 +250,7 @@ public class ReturnService extends Service {
             stopSelf();
             return 2;
         }
-        if (intent != null && "com.stormwiwormpi.metulas.BRING_FRONT".equals(intent.getAction())) {
+        if (intent != null && "com.claude.metaulas.BRING_FRONT".equals(intent.getAction())) {
             String game = intent.getStringExtra("pkg");
             if (game != null && !game.isEmpty()) {
                 e(this, game);

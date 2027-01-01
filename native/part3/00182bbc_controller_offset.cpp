@@ -1,30 +1,13 @@
 // Controller helpers.
-//   FUN_00182bbc  quatFromMatrix
-//   FUN_00182cf0  controllerModelPose: pose of the hand wrist for a tracked controller
+//   fn_00182bbc  quatFromMatrix
+//   fn_00182cf0  controllerModelPose: pose of the hand wrist for a tracked controller
 
-#include <cmath>
-#include <cstdint>
-#include <cstring>
 #include <sys/system_properties.h>
-
-struct Vec3 { float x, y, z; };
-struct Quat { float x, y, z, w; };
-static inline Vec3 rotate(Quat q, Vec3 v) {     // v + w*t + q x t, t = 2 * (q x v); inlined in the original
-    Vec3 t{2 * (q.y * v.z - q.z * v.y), 2 * (q.z * v.x - q.x * v.z), 2 * (q.x * v.y - q.y * v.x)};
-    return {v.x + q.w * t.x + q.y * t.z - q.z * t.y,
-            v.y + q.w * t.y + q.z * t.x - q.x * t.z,
-            v.z + q.w * t.z + q.x * t.y - q.y * t.x};
-}
-static inline Quat mul(Quat a, Quat b) {
-    return {a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
-            a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
-            a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w,
-            a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z};
-}
+#include "../part1/part1_common.h"
 
 // @00182bbc  Rotation matrix -> quaternion. The matrix is given by its first two columns;
 // the third is their cross product. a = column 0, b = column 1. Result in s0..s3 (x, y, z, w).
-Quat FUN_00182bbc(Vec3 a, Vec3 b) {
+Quat fn_00182bbc(Vec3 a, Vec3 b) {
     const float m22 = a.x * b.y - a.y * b.x;
     const float m02 = a.y * b.z - a.z * b.y;
     const float m12 = a.z * b.x - a.x * b.z;
@@ -45,20 +28,20 @@ Quat FUN_00182bbc(Vec3 a, Vec3 b) {
     return {(a.z + m02) / s, (b.z + m12) / s, s * 0.25f, (a.y - b.x) / s};
 }
 
-// Controller state, stride 0xb8: left g_001c0610, right g_001c06c8.
+// Controller state, stride 0xb8: left g_001c0610, right g_001c06c8. Same as Controller in part1_common.h, with the names that fit here.
 struct ControllerState {
     uint8_t pad00[0x18];
-    uint8_t f18;            // 18 UNSURE
+    uint8_t aimValid;       // 18
     uint8_t active;         // 19 pose valid
     uint8_t pad1a[2];
     Vec3 aimPos;            // 1c
     Vec3 gripPos;           // 28
     Quat aimRot;            // 34
     Quat gripRot;           // 44
-    uint8_t pad54[0x40];    // 54 inputs. UNSURE: 54 and 58 are two floats passed to FUN_00167ca8
+    uint8_t pad54[0x40];    // 54 inputs (trigger, stickY, stickX, squeeze, buttons)
     uint8_t handPoseValid;  // 94
     uint8_t pad95[3];
-    Vec3 handPos;           // 98 second pose, used when the controller offset table does not apply
+    Vec3 handPos;           // 98 copy of the aim pose (0014a984), used when the controller offset table does not apply
     Quat handRot;           // a4 starts at identity
     float fb4;              // b4
 };
@@ -78,13 +61,14 @@ static const Offset kWristInGrip[8][2] = {
 };
 
 extern int32_t g_001bbc60;  // cached "is Quest 3": -1 not asked yet, 0 no, 1 yes
-extern uint8_t g_001cdf08;  // UNSURE: when set, the table is not used (never written by plain name in the library)
+extern bool    g_001cdf08;  // Touch Pro controllers: the table is not used. Set only by the battery block of 0014a984, which never runs
 extern float   g_001c0cbc;  // settings[23] of Java frame(FF)[F (block starts at g_001c0c60): controller model kind 0..7
 extern float   g_001ce1f0, g_001ce1f4, g_001bbbb8;              // general offset position x, y, z
 extern float   g_001ce1e4, g_001ce1e8, g_001ce1ec, g_001bbbb4;  // general offset rotation x, y, z, w
 
 // @00182cf0
-void FUN_00182cf0(const ControllerState* c, uint32_t hand, Vec3* outPos, Quat* outRot) {
+void fn_00182cf0(const void* controller, int hand, Vec3* outPos, Quat* outRot) {
+    const ControllerState* c = (const ControllerState*)controller;
     if (c->active) {
         if (g_001bbc60 < 0) {
             char model[92] = {0};                       // PROP_VALUE_MAX

@@ -149,7 +149,7 @@ extern GLint  g_001ce0dc;                     // its uTex
 extern GLuint g_001ce08c;                     // quad VAO
 extern float g_001ce2fc;                      // current turn of the avatar in the editor, degrees
 struct Environment; extern Environment g_001cf380;      // the current environment (part1_common.h)
-void fn_0013c21c(float alpha, float, float, int, const void*, const float* viewProj, int, int);   // environment draw
+struct Environment; void fn_0013c21c_drawEnvironment(float fade, Vec3 eye, Environment*, const float* viewProj, bool skipSky, int style);   // environment draw
 
 static void mulMat(float* out, const float* a, const float* b);   // out = a * b, column major
 
@@ -214,7 +214,7 @@ void fn_001746a8(Vec3 headPos, Quat headRot, float dt, float roomAlpha, float fa
             glClear(GL_DEPTH_BUFFER_BIT);
         }
     } else if (roomAlpha > 0.001f) {
-        fn_0013c21c(roomAlpha, 0.0f, 1.5f, 0, &g_001cf380, room, 0, 0);
+        fn_0013c21c_drawEnvironment(roomAlpha, {0.0f, 1.5f, 0.0f}, (Environment*)&g_001cf380, room, false, 0);
     }
 
     // Avatar: near plane at most 4 cm, far 12 m, so that it may reach through the glass.

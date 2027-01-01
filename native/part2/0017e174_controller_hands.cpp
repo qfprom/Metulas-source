@@ -3,7 +3,7 @@
 
 void fn_00182cf0(const void* controller, int side, Vec3* pos, Quat* rot);                     // drawn controller pose
 void fn_001898c4(Vec3 eye, float alpha, float light, const float* viewProj);                  // program and colours
-void fn_00189c40(float outline, const HandModel* hand, const float (*joints)[16], int side);  // depth, body, outline
+void fn_00189c40(float outline, const HandModel* hand, const float* joints, int side);  // depth, body, outline
 
 // @0017e174  light: 0 normal, 1 passthrough look (brighter colours and a thicker outline)
 void fn_0017e174(Vec3 eye, float alpha, float light, const float* viewProj) {
@@ -33,7 +33,7 @@ void fn_0017e174(Vec3 eye, float alpha, float light, const float* viewProj) {
         memcpy(&copy, &g_001c30f8[side], sizeof copy);
         // The binary clears one 32-bit field of the copy (local_76c, offset 0x129c = pinchStrength).
         copy.pinchStrength = 0.0f;
-        fn_00189c40(outline, &copy, m, side);
+        fn_00189c40(outline, &copy, m[0], side);
     }
     glColorMask(1, 1, 1, 1);
     glDisable(GL_CULL_FACE);

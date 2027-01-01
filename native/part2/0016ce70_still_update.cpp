@@ -50,7 +50,7 @@ extern float g_001ce9f0;                      // fade-in 0 .. 1 (0.3 s)
 extern Quat g_001ce9f4;                       // heading of the surroundings; x, y, z, w (order confirmed by 00179ad0)
 extern bool g_001c0490;                       // sRGB swapchain
 
-GLuint fn_0015f970(const char* vs, const char* fs);            // compile and link
+GLuint fn_0015f970_linkProgram(const char* vs, const char* fs);            // compile and link
 void fn_00184e00();                                            // frees all surroundings (GL + buffers)
 
 // 001ce468/478/488/458: lazily resolved with eglGetProcAddress (static locals)
@@ -239,7 +239,7 @@ void fn_0016ce70(float dt, const Quat& head, bool headValid, int64_t time) {
         glTexStorage2D(GL_TEXTURE_CUBE_MAP, 1, g_001c0490 ? GL_SRGB8_ALPHA8 : GL_RGBA8, 1024, 1024);
         linearClamp(GL_TEXTURE_CUBE_MAP, GL_CLAMP_TO_EDGE);
         glBindTexture(GL_TEXTURE_CUBE_MAP, 0);
-        if (g_001ce9dc == 0) g_001ce9dc = fn_0015f970(kPanoVS, kPanoFS);
+        if (g_001ce9dc == 0) g_001ce9dc = fn_0015f970_linkProgram(kPanoVS, kPanoFS);
         glUseProgram(g_001ce9dc);
         glUniform1i(glGetUniformLocation(g_001ce9dc, "uTex"), 0);
         glUniform2f(glGetUniformLocation(g_001ce9dc, "uTexel"), 1.0f / (float)g_001ce9b8[0], 1.0f / (float)g_001ce9b8[1]);
@@ -271,7 +271,7 @@ void fn_0016ce70(float dt, const Quat& head, bool headValid, int64_t time) {
                 g_001ce488(GL_TEXTURE_2D, image);
                 linearClamp(GL_TEXTURE_2D, GL_CLAMP_TO_EDGE);
                 if (tex) {
-                    if (g_001ce9e0 == 0) g_001ce9e0 = fn_0015f970(kFrameVS, kFrameFS);
+                    if (g_001ce9e0 == 0) g_001ce9e0 = fn_0015f970_linkProgram(kFrameVS, kFrameFS);
                     glUseProgram(g_001ce9e0);
                     glUniform1i(glGetUniformLocation(g_001ce9e0, "uTex"), 0);
                     glUniform1f(glGetUniformLocation(g_001ce9e0, "uLin"), g_001c0490 ? 1.0f : 0.0f);

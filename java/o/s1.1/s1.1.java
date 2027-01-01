@@ -784,7 +784,6 @@ public final class s1 {
         int step = this.c;
         float[] look = new float[17];
         boolean floorStep = step == 3 || step == 4;
-        float defaultFade = 0.7f;
         float[][] colors = null; // only the left out menus can set no colours
         if (this.a.x4()) {
             // LEFT OUT: Steam
@@ -859,12 +858,7 @@ public final class s1 {
                 this.a.a1.edit().putString("guard_rgb", rgb).apply();
             }
         }
-        float fadeDistance = 0.0f; // set by every menu; the Steam value is left out
-        if (this.a.x4()) {
-            // LEFT OUT: Steam
-        } else {
-            fadeDistance = 0.0f;
-        }
+        float fadeDistance = 0.0f; // LEFT OUT: Steam (its own value)
         float groundLine;
         L1: {
             MainActivity.nativeGuardDo(6, fadeDistance);

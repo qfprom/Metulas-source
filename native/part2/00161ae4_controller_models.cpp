@@ -86,7 +86,7 @@ extern GLint  g_001ce00c, g_001ce010, g_001ce014, g_001ce018, g_001ce01c, g_001c
 extern Vec3   g_001ce588[2];                    // offset added to the drawn controller position (direct touch keeps the
                                                 // controller out of the panel; UNSURE: written by 0014a984)
 void fn_00182cf0(const void* controller, int side, Vec3* pos, Quat* rot);                 // part 3, drawn pose
-void fn_00188400(Vec3 pivot, Quat q, float* out);                                         // part 3, turn around a point
+void fn_00188400(Vec3 pivot, Quat q, Vec3 move, float* out);                              // part 3, turn around a point, then move
 
 // @0017a184
 void fn_0017a184(Vec3 eye, float alpha, const float* viewProj) {
@@ -136,11 +136,14 @@ void fn_0017a184(Vec3 eye, float alpha, const float* viewProj) {
         const float az = half(in.stickX * -stickDeg), ax = half(in.stickY * -stickDeg);
         const Quat stick = mul({0, 0, sinf(az), cosf(az)}, {sinf(ax), 0, 0, cosf(ax)});
         const ControllerPivots& v = g_001cfa90[type][s];
-        fn_00188400(v.stick, stick, part[4]);
+        float click;
+        memcpy(&click, g_001c0610[s] + 0x74, 4);                                             // stick pressed in, 0 .. 1
+        fn_00188400(v.stick, stick, {0, click * -0.001f, 0}, part[4]);
         const float at = half(-in.trigger * triggerDeg);
-        fn_00188400(v.trigger, {sinf(at), 0, 0, cosf(at)}, part[5]);
+        const Vec3 pull = type == 7 ? Vec3{0, 0, 0} : Vec3{0, in.trigger * 0.0014f, in.trigger * 0.0024f};
+        fn_00188400(v.trigger, {sinf(at), 0, 0, cosf(at)}, pull, part[5]);
         const float ag = half((s ? 1.0f : -1.0f) * in.squeeze * 10.0f);
-        fn_00188400(v.grip, {0, sinf(ag), 0, cosf(ag)}, part[6]);
+        fn_00188400(v.grip, {0, sinf(ag), 0, cosf(ag)}, {(s ? 1.0f : -1.0f) * 0.0024f * in.squeeze, 0, 0}, part[6]);
         glUniformMatrix4fv(g_001ce028, 7, 0, part[0]);
         glBindVertexArray(g_001cec28[type][s].vao);
         glDrawElements(GL_TRIANGLES, g_001cec28[type][s].indexCount, GL_UNSIGNED_SHORT, nullptr);

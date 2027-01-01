@@ -3,7 +3,7 @@
 #include "hand_state.h"
 #include "part2_shaders.h"
 
-GLuint fn_0015f970(const char* vs, const char* fs);
+GLuint fn_0015f970_linkProgram(const char* vs, const char* fs);
 extern GLuint g_001ce1b0;                       // program, 0 = not built yet
 extern GLint  g_001ce1b4, g_001ce1b8, g_001ce1bc, g_001ce1c0, g_001ce1c4, g_001ce1c8;   // uVP uModel uEye uAlpha uPinch uMorph
 extern int    g_001ce1cc;                       // index count
@@ -15,7 +15,7 @@ struct ArrowVertex { Vec3 pos, nrm, dClose, dPop; };                            
 // @00162064
 void fn_00162064() {
     if (g_001ce1b0 != 0) return;
-    g_001ce1b0 = fn_0015f970(kPinchArrowVS, kPinchArrowFS);
+    g_001ce1b0 = fn_0015f970_linkProgram(kPinchArrowVS, kPinchArrowFS);
     g_001ce1b4 = glGetUniformLocation(g_001ce1b0, "uVP");
     g_001ce1b8 = glGetUniformLocation(g_001ce1b0, "uModel");
     g_001ce1bc = glGetUniformLocation(g_001ce1b0, "uEye");

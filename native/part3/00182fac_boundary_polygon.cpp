@@ -1,21 +1,15 @@
 // Boundary (guardian) outline: clean-up of a drawn line and the ribbon mesh along it.
 // Points are vec2 = (x, z) on the floor, in metres.
-//   FUN_001843bc  simplifyRange      (Douglas-Peucker, 1.5 cm)
-//   FUN_00182fac  cleanPolygon       (simplify, drop doubles, remove self crossings, make the winding positive)
-//   FUN_001879bc  buildRibbon        (flat band of 0.2 m width along the outline)
-//   FUN_00187d00  pushQuad
+//   fn_001843bc  simplifyRange      (Douglas-Peucker, 1.5 cm)
+//   fn_00182fac  cleanPolygon       (simplify, drop doubles, remove self crossings, make the winding positive)
+//   fn_001879bc  buildRibbon        (flat band of 0.2 m width along the outline)
+//   fn_00187d00  pushQuad
 // The std::vector growth code of the original is replaced by push_back.
 
-#include <cmath>
-#include <cstdint>
-#include <vector>
-
-struct Vec2 { float x, y; };
-
-static float clamp01(float v) { v = std::fmin(v, 1.0f); return v <= 0.0f ? 0.0f : v; }
+#include "../part2/guard_state.h"
 
 // @001843bc  Marks in `keep` the points between lo and hi that are more than 0.015 m away from the chord.
-void FUN_001843bc(const std::vector<Vec2>& p, size_t lo, size_t hi, std::vector<uint8_t>& keep) {
+void fn_001843bc(const std::vector<Vec2>& p, size_t lo, size_t hi, std::vector<uint8_t>& keep) {
     while (lo + 1 < hi) {
         const Vec2 a = p[lo], b = p[hi];
         const Vec2 ab{b.x - a.x, b.y - a.y}, ba{a.x - b.x, a.y - b.y};
@@ -33,7 +27,7 @@ void FUN_001843bc(const std::vector<Vec2>& p, size_t lo, size_t hi, std::vector<
         }
         if (best <= 0.015f) break;
         keep[at] = 1;
-        FUN_001843bc(p, lo, at, keep);
+        fn_001843bc(p, lo, at, keep);
         lo = at;
     }
 }
@@ -48,7 +42,7 @@ static float signedArea(const std::vector<Vec2>& p) {
 }
 
 // @00182fac  Returns an empty vector when fewer than 3 points are left.
-std::vector<Vec2> FUN_00182fac(const std::vector<Vec2>& in) {
+std::vector<Vec2> fn_00182fac(const std::vector<Vec2>& in) {
     std::vector<Vec2> out;
     const size_t n = in.size();
     if (n < 3) return out;
@@ -56,7 +50,7 @@ std::vector<Vec2> FUN_00182fac(const std::vector<Vec2>& in) {
     std::vector<uint8_t> keep(n, 0);
     keep[n - 1] = 1;
     keep[0] = 1;
-    FUN_001843bc(in, 0, n - 1, keep);
+    fn_001843bc(in, 0, n - 1, keep);
     for (size_t i = 0; i < n; ++i)
         if (keep[i] && (out.empty() || hypotf(out.back().x - in[i].x, out.back().y - in[i].y) > 0.02f))
             out.push_back(in[i]);
@@ -103,28 +97,23 @@ std::vector<Vec2> FUN_00182fac(const std::vector<Vec2>& in) {
 }
 
 // 24-byte vertex of the boundary mesh.
-struct RibbonVertex {
-    float x, y, z;
-    float along;      // distance from the start of the line, metres
-    float side;       // -1 inner edge, +1 outer edge
-    float zero;       // always 0
-};
+struct GuardVertex { Vec3 p; Vec3 t; };     // as in part2/00175b64. t = (metres from the start of the line, -1 inner or +1 outer edge, 0)
 
 // @00187d00  Two triangles: a b c, a c d.
-void FUN_00187d00(std::vector<RibbonVertex>& v, const RibbonVertex& a, const RibbonVertex& b,
-                  const RibbonVertex& c, const RibbonVertex& d) {
+void fn_00187d00(std::vector<GuardVertex>& v, const GuardVertex& a, const GuardVertex& b,
+                  const GuardVertex& c, const GuardVertex& d) {
     v.push_back(a); v.push_back(b); v.push_back(c);
     v.push_back(a); v.push_back(c); v.push_back(d);
 }
 
 // @001879bc  Appends a horizontal band at height y, 0.1 m to each side of the line, with mitred corners.
-//   closed bit 0: the last point connects to the first.
-// Called by FUN_00175b64 with y for the finished outline (g_001cf108, closed) and y + 0.002 for the line that is
+//   closed: the last point connects to the first.
+// Called by fn_00175b64 with y for the finished outline (g_001cf108, closed) and y + 0.002 for the line that is
 // being drawn (g_001cf120, open).
-void FUN_001879bc(float y, std::vector<RibbonVertex>& out, const std::vector<Vec2>& p, uint32_t closed) {
+void fn_001879bc(float y, std::vector<GuardVertex>& out, const std::vector<Vec2>& p, bool closed) {
     const size_t n = p.size();
     if (n < 2) return;
-    const bool loop = closed & 1;
+    const bool loop = closed;
     std::vector<Vec2> off(n);
     for (size_t i = 0; i < n; ++i) {
         const size_t prev = loop ? (n + i - 1) % n : i - (i != 0);
@@ -149,11 +138,11 @@ void FUN_001879bc(float y, std::vector<RibbonVertex>& out, const std::vector<Vec
     for (size_t i = 0; i != n - (loop ? 0 : 1); ++i) {
         const size_t k = (i + 1) % n;
         const float end = along + hypotf(p[i].x - p[k].x, p[i].y - p[k].y);
-        FUN_00187d00(out,
-            {p[i].x - off[i].x, y, p[i].y - off[i].y, along, -1.0f, 0.0f},
-            {p[i].x + off[i].x, y, p[i].y + off[i].y, along,  1.0f, 0.0f},
-            {p[k].x + off[k].x, y, p[k].y + off[k].y, end,    1.0f, 0.0f},
-            {p[k].x - off[k].x, y, p[k].y - off[k].y, end,   -1.0f, 0.0f});
+        fn_00187d00(out,
+            {{p[i].x - off[i].x, y, p[i].y - off[i].y}, {along, -1.0f, 0.0f}},
+            {{p[i].x + off[i].x, y, p[i].y + off[i].y}, {along,  1.0f, 0.0f}},
+            {{p[k].x + off[k].x, y, p[k].y + off[k].y}, {end,    1.0f, 0.0f}},
+            {{p[k].x - off[k].x, y, p[k].y - off[k].y}, {end,   -1.0f, 0.0f}});
         along = end;
     }
 }

@@ -3,20 +3,31 @@
 Addresses are Ghidra addresses (file address + 0x100000). Every function of the range is listed here.
 
 - Application code ends at 0018c6a8. The three large functions above it are not application code: 00191304 is `parseEncoding`, 00191f1c is `parseType` and 00197168 is `parseExpr` of the Itanium name demangler in libc++abi (recognised by the operator table, the type names and the string "ItaniumDemangle.h").
-- "checked in an emulator" means that the translation was compared with the machine code in Unicorn during the first session of this work. That comparison was not repeated when this index was written.
+- "checked in an emulator" means that the translation was compared with the machine code in Unicorn during the first session of this work. That comparison was not repeated after the files were adapted to the headers and names of parts 1 and 2.
 - No key, no asset decryption and no tamper check was found in this part.
 - The function that failed in the library-wide Ghidra run, 0014a984, is added although it lies in the range of part 1.
+- All files compile with the files of parts 1 and 2. In the code a function is named `fn_` + address (two keep `FUN_`: 00189dfc and 00189f9c); the names below are suggestions. Nothing was run.
+- Left out: the SteamVR calls 00167ca8 and 00182620 in 00189f9c, and the SteamVR and Rift blocks of 0014a984. The conditions are kept in comments.
 
 ## Application functions
 
 | Address | Suggested name | Purpose | File | State |
 |---|---|---|---|---|
-| 0014a984 | frameHeadset | the function that failed in Ghidra: one OpenXR frame (input, Java frame(), panels, pointer, teleport, drawing, layers); address range of part 1 | `0014a984_xr_frame.cpp` | condensed translation from a second decompile: order, conditions and constants kept, several blocks only described in comments, not compiled, not run |
+| 0014a984 | frameHeadset | one frame on the OpenXR headset: order of all parts, swapchains, eye drawing, composition layers | `0014a984_frame_headset.cpp` | complete; from a second decompile and the machine code; compiled, not run |
+| 0014a984 | part a | direct touch of panels with the finger | `0014a984_a_direct_touch.cpp` | complete; from a second decompile and the machine code; compiled, not run |
+| 0014a984 | part b | mirror as an object: hover, click, grab, carry | `0014a984_b_mirror.cpp` | complete; from a second decompile and the machine code; compiled, not run |
+| 0014a984 | part c | window frame, resizing, moving and exchanging windows | `0014a984_c_move_resize_windows.cpp` | complete; from a second decompile and the machine code; compiled, not run |
+| 0014a984 | part d | WebXR and web video | `0014a984_d_webxr.cpp` | complete; from a second decompile and the machine code; compiled, not run |
+| 0014a984 | part e | OpenXR input and the Java calls per frame | `0014a984_e_start_input_java.cpp` | complete; from a second decompile and the machine code; compiled, not run |
+| 0014a984 | part f | fading, recentre, layout, environment, refresh rate, passthrough | `0014a984_f_layout_environment.cpp` | complete; from a second decompile and the machine code; compiled, not run |
+| 0014a984 | part g | eye views, avatar, intro, world scale, performance, resolution | `0014a984_g_views_scene.cpp` | complete; from a second decompile and the machine code; compiled, not run |
+| 0014a984 | part h | pointer ray, boundary, Java pointer(), teleport | `0014a984_h_pointer_teleport.cpp` | complete; from a second decompile and the machine code; compiled, not run |
+| 0014a984 | header | shared declarations | `0014a984_frame.h` | complete; from a second decompile and the machine code; compiled, not run |
 | 00182bbc | quatFromMatrix | two matrix columns to quaternion | `00182bbc_controller_offset.cpp` | done, checked in an emulator |
 | 00182cf0 | controllerWristPose | wrist pose of the hand for a tracked controller; offset table for Quest 3 | `00182bbc_controller_offset.cpp` | done, checked in an emulator |
 | 00182fac | cleanBoundaryPolygon | simplify a drawn boundary, cut loops, make the winding positive | `00182fac_boundary_polygon.cpp` | done, checked in an emulator |
 | 001843bc | simplifyRange | Douglas-Peucker with 1.5 cm | `00182fac_boundary_polygon.cpp` | done, checked in an emulator |
-| 00184e00 | releaseHardwareBuffers | release AHardwareBuffers and textures of the camera state | `00187284_textures_and_buffers.cpp` | done (meaning of some fields UNSURE) |
+| 00184e00 | releaseSurroundings | free the surroundings of the paused game picture | `00187284_textures_and_buffers.cpp` | done |
 | 00184ef8 | poseAvatarAtRest | avatar with hanging arms, skinning matrices, upload | `001854b0_meta_avatar_pose.cpp` | done, checked in an emulator |
 | 001854b0 | solveAvatarArm | two-bone arm IK with stretch, twist and fingers | `001854b0_meta_avatar_pose.cpp` | done, checked in an emulator |
 | 00186c3c | setJointAndUpdateChildren | set a joint and move its children | `001854b0_meta_avatar_pose.cpp` | done, checked in an emulator |
@@ -30,9 +41,9 @@ Addresses are Ghidra addresses (file address + 0x100000). Every function of the 
 | 001898c4 | beginHandProgram | uniforms and colours of the hands | `00188400_hands_and_media_window.cpp` | done |
 | 00189c40 | drawHandMesh | depth, colour and outline pass of one hand | `00188400_hands_and_media_window.cpp` | done |
 | 00189dfc | screenPointToViewRotation | phone: screen point to yaw and pitch | `00189dfc_phone_pointing.cpp` | done, checked in an emulator |
-| 00189f9c | pickPanelOrWindow | phone: nearest panel or window under a ray | `00189dfc_phone_pointing.cpp` | done (some fields UNSURE) |
-| 0018a3a0 | renderPhoneEye | phone / VR box: draw one eye | `0018a3a0_phone_eye_pass.cpp` | done (two flags UNSURE) |
-| 0018c6a8 | globalInit | static constructors of all globals | `0018c6a8_INIT_2.cpp` | done, generated from the executed machine code |
+| 00189f9c | pickPanelOrWindow | phone: nearest panel or window under a ray | `00189dfc_phone_pointing.cpp` | done, SteamVR windows left out |
+| 0018a3a0 | renderPhoneEye | phone / VR box: draw one eye | `0018a3a0_phone_eye_pass.cpp` | done |
+| 0018c6a8 | globalInit | static constructors of all globals | `0018c6a8_INIT_2.cpp` | done; stores taken from the machine code, destructors only listed |
 
 ## Library and compiler code (not translated)
 

@@ -237,7 +237,7 @@ public final class WindowServer extends Binder {
             F = r();
             G = q("activity", "android.app.IActivityManager$Stub");
             WindowServer server = new WindowServer();
-            server.a = F.getPackageManager().getPackageUid("com.stormwiwormpi.metulas", 0);
+            server.a = F.getPackageManager().getPackageUid("com.claude.metaulas", 0);
             ServerSocket bell = new ServerSocket(37653, 4, InetAddress.getByName("127.0.0.1"));
             server.h();
             new Thread(new W3(bell, server, 20), "bell").start();
@@ -353,7 +353,7 @@ public final class WindowServer extends Binder {
         Binder token = new Binder();
         Object holder = G.getClass()
                 .getMethod("getContentProviderExternal", String.class, Integer.TYPE, IBinder.class, String.class)
-                .invoke(G, "com.stormwiwormpi.metulas.windows", Integer.valueOf(0), token, null);
+                .invoke(G, "com.claude.metaulas.windows", Integer.valueOf(0), token, null);
         if (holder == null) {
             j("Metulas does not answer", null);
             return;
@@ -370,15 +370,15 @@ public final class WindowServer extends Binder {
                 // r0.f() is the class AttributionSource
                 answer = (Bundle) provider.getClass()
                         .getMethod("call", r0.f(), String.class, String.class, String.class, Bundle.class)
-                        .invoke(provider, F.getAttributionSource(), "com.stormwiwormpi.metulas.windows", "hello", null, extras);
+                        .invoke(provider, F.getAttributionSource(), "com.claude.metaulas.windows", "hello", null, extras);
             } else if (Build.VERSION.SDK_INT == 30) {
                 answer = (Bundle) provider.getClass()
                         .getMethod("call", String.class, String.class, String.class, String.class, String.class, Bundle.class)
-                        .invoke(provider, "com.android.shell", null, "com.stormwiwormpi.metulas.windows", "hello", null, extras);
+                        .invoke(provider, "com.android.shell", null, "com.claude.metaulas.windows", "hello", null, extras);
             } else {
                 answer = (Bundle) provider.getClass()
                         .getMethod("call", String.class, String.class, String.class, String.class, Bundle.class)
-                        .invoke(provider, "com.android.shell", "com.stormwiwormpi.metulas.windows", "hello", null, extras);
+                        .invoke(provider, "com.android.shell", "com.claude.metaulas.windows", "hello", null, extras);
             }
             IBinder alive = answer == null ? null : answer.getBinder("alive");
             if (alive != null) {
@@ -387,7 +387,7 @@ public final class WindowServer extends Binder {
             }
         } finally {
             G.getClass().getMethod("removeContentProviderExternal", String.class, IBinder.class)
-                    .invoke(G, "com.stormwiwormpi.metulas.windows", token);
+                    .invoke(G, "com.claude.metaulas.windows", token);
         }
     }
 

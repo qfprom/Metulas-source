@@ -1,5 +1,5 @@
 // @00156c3c  One frame of the phone / tablet / VR box renderer (no OpenXR). Called by android_main when g_001c0d58 is false.
-// The headset version of this function is 0014a984 (../part3/0014a984_xr_frame.cpp).
+// The headset version of this function is 0014a984 (../part3/0014a984_frame_headset.cpp).
 // Order, conditions and constants follow the binary. The vector code of the compiler is folded back into rotate(), mul()
 // and friends. Parts that exist only for SteamVR or Rift Core 2.0 are marked LEFT OUT. Not compiled, not run.
 #include "part1_common.h"
@@ -89,7 +89,7 @@ Quat fn_001811a0();                                              // head rotatio
 Quat FUN_00189dfc(float u, float v, const ScreenRayCtx*);        // screen point to rotation
 void FUN_00189f9c(Vec3 o, Vec3 d, WindowHit**, int* panel, float* x, float* y, Vec3* hit, float* angle, int controller);
 bool fn_0016726c(Vec3 o, Vec3 d, const Panel*, float* dist, float* x, float* y, Vec3* hit, float* angle);
-void fn_001660bc(unsigned panel);                                // visible size and metres from the solid rectangles
+void fn_001660bc(float usedW, float usedH, unsigned panel);                                // visible size and metres from the solid rectangles
 bool fn_001662e4(XrTime ns);                                     // recentre, see part2/0016133c
 void fn_0016595c(float dt);                                      // hand model and controller hands
 void fn_00165bb0(float dt);                                      // smoothed buttons of the controller model
@@ -97,8 +97,8 @@ void fn_0016668c(unsigned env);                                  // picture of a
 bool fn_001690d4(float dt, float x, float y, float z, uint8_t headValid, int hand, bool uiBusy, bool controllers);   // guardian
 void fn_0016c65c();                                              // pixel uploads of the panels
 void fn_0016f230();                                              // windows
-void fn_00170cdc(float dt); void fn_00171028(); bool fn_00171634(void* avatar, unsigned id);
-void fn_00172070(Vec3 eye, Quat head, float dt, void* avatar, int step, bool first);
+void fn_00170cdc(float dt); void fn_00171028(); struct MetaAvatar; bool fn_00171634(MetaAvatar* avatar, unsigned id);
+void fn_00172070(Vec3 eye, Quat head, float dt, MetaAvatar* avatar, int step, bool first);
 void fn_0018a3a0(Vec3 eye, Quat rot, const EyeCtx*);             // draws the scene for one eye
 
 static inline float ease(float rate, float dt) { return 1.0f - expf(-rate * dt); }
@@ -524,10 +524,10 @@ void fn_00156c3c_framePhone() {
     if (auto a = (jfloatArray)fn_0015eed8_callObject(env, g_001bc020, g_001bc098)) {
         if (env->GetArrayLength(a) >= 0x90) {
             float r[0x90]; env->GetFloatArrayRegion(a, 0, 0x90, r);
-            memcpy(g_001c01e0, r, 0x200);                        // 8 panels x 4 rectangles; the last 16 floats are not used here
+            memcpy(g_001c01e0, r, 0x200);                        // 8 panels x 4 rectangles; the last 16 floats are the used width and height of each panel
             bool relayout = false;
             for (int i = 0; i < 8; i++) {
-                fn_001660bc(i);
+                fn_001660bc(r[0x80 + 2 * i], r[0x81 + 2 * i], i);
                 if (i != 2 && i != 4 && i != 5) continue;
                 float bar = 0;                                   // height of the bar below the window in pixels
                 if (used(g_001c01e0[i].r[1])) {
@@ -798,7 +798,7 @@ void fn_00156c3c_framePhone() {
     int step = scene ? 0 : (int)F[44];
     if (!scene && step < 1) fn_00171028();
     if (!scene) {
-        if (step > 0) { fn_00171634(g_001cea28, 0x1d); fn_00172070(eye, head, dt, g_001cea28, step, g_001ce394 == 0); }
+        if (step > 0) { fn_00171634((MetaAvatar*)g_001cea28, 0x1d); fn_00172070(eye, head, dt, (MetaAvatar*)g_001cea28, step, g_001ce394 == 0); }
     } else {
         if (!g_001cdf4d) { g_001cdf4d = true; fn_00137e30_loadEnvironment(&g_001cf508, "entity01", 256); }
         if (!g_001cdf78) {                                       // in front of the user at the start

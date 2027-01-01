@@ -14,7 +14,7 @@ void fn_00148e48_initHandTracking(bool mesh);         // 00148e48_hands_init.cpp
 void fn_0014a1c0_initPhoneHands();
 void fn_0014a984_frameHeadset();                      // one headset frame
 void fn_00156c3c_framePhone();                        // one phone or VR box frame
-void fn_00161ae4(int);                                // part 2, loads the controller models
+void fn_00161ae4(unsigned);                                // part 2, loads the controller models
 
 static void startupLog(const char* what) { LOGW("startup: %s at %.0f", what, nowMs()); }    // @00144234 is the clock
 
@@ -316,6 +316,7 @@ void android_main(android_app* app) {
 
     pumpEvents(app, 0);
     if (!g_001c0d58) {                                                          // phone or VR box
+        LOGW("No OpenXR HMD runtime; starting Phone / Tablet / VR-Box mode");
         for (;;) {                                                              // wait for the window
             if (app->destroyRequested) return;
             if (app->window) break;
@@ -323,13 +324,13 @@ void android_main(android_app* app) {
         }
         fn_001445c8_initEgl(false);
         if (app->window) g_001c03e0 = true;
-        if (!g_001c0dc0) g_001c0dc0 = ASensorManager_getInstanceForPackage("com.stormwiwormpi.metulas");
+        if (!g_001c0dc0) g_001c0dc0 = ASensorManager_getInstanceForPackage("com.claude.metaulas");
         if (g_001c0dc0) {
             g_001c0dc8 = ASensorManager_getDefaultSensor(g_001c0dc0, 15);       // game rotation vector
             if (!g_001c0dc8) g_001c0dc8 = ASensorManager_getDefaultSensor(g_001c0dc0, 11);   // rotation vector
             if (g_001c0dc8) {
                 ALooper* l = ALooper_forThread();
-                if (!l) l = ALooper_prepare(1, 0);
+                if (!l) l = ALooper_prepare(1);
                 if (l && (g_001c0dd0 = ASensorManager_createEventQueue(g_001c0dc0, l, 3, nullptr, nullptr)) &&
                     ASensorEventQueue_enableSensor(g_001c0dd0, g_001c0dc8) >= 0)
                     ASensorEventQueue_setEventRate(g_001c0dd0, g_001c0dc8, 11000);      // microseconds

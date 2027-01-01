@@ -1,0 +1,10 @@
+# Build output and signing keys
+build/
+app/build1to1/
+*.keystore
+*.apk
+*.class
+__pycache__/
+# Ghidra leftovers
+ghidra/cache/
+ghidra/set/

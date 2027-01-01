@@ -5,42 +5,47 @@
 // Memory that this function does not touch keeps the value of the .data/.bss image.
 // Names: g_XXXXXXXX = global at Ghidra address 0xXXXXXXXX.
 
+// The objects behind these addresses are defined in shared/globals.S at the same distance from each other, so an original
+// address is turned into an address in that block. What is written is the state of an empty std::vector, std::string or
+// std::mutex (all zero in libc++ and bionic) and of an empty std::map (begin pointer = its own end node).
 #include <cstdint>
 #include <cstring>
 
-extern "C" int __cxa_atexit(void (*)(void*), void*, void*);
+extern uint8_t g_001bbb80[];           // first byte of the data block
+static inline uint8_t* at(uintptr_t a) { return g_001bbb80 + (a - 0x001bbb80); }
 
-static inline void f32(uintptr_t a, float v)    { *reinterpret_cast<float*>(a) = v; }
-static inline void i32(uintptr_t a, int32_t v)  { *reinterpret_cast<int32_t*>(a) = v; }
-static inline void u8(uintptr_t a, uint8_t v)   { *reinterpret_cast<uint8_t*>(a) = v; }
-static inline void ptr(uintptr_t a, uintptr_t v){ *reinterpret_cast<uintptr_t*>(a) = v; }
-static inline void zero(uintptr_t a, size_t n)  { std::memset(reinterpret_cast<void*>(a), 0, n); }
+static inline void f32(uintptr_t a, float v)    { memcpy(at(a), &v, 4); }
+static inline void i32(uintptr_t a, int32_t v)  { memcpy(at(a), &v, 4); }
+static inline void u8(uintptr_t a, uint8_t v)   { *at(a) = v; }
+static inline void ptr(uintptr_t a, uintptr_t v){ void* p = at(v); memcpy(at(a), &p, sizeof p); }
+static inline void zero(uintptr_t a, size_t n)  { memset(at(a), 0, n); }
 
 // Panel (UI quad) layout. Eight entries, stride 0x80, base g_001c0830.
 struct Panel {                 // offsets in hex
     uint32_t glTexture;        // 00 colour texture (0 until created)
     int32_t  widthPx;          // 04
     int32_t  heightPx;         // 08
-    int32_t  mipLevels;        // 0c starts at 1 (glTexStorage2D level count in FUN_00147350)
+    int32_t  mipLevels;        // 0c starts at 1 (glTexStorage2D level count in fn_00147350)
     float    widthM;           // 10 metres, starts at 1.0
     float    heightM;          // 14 metres, starts at 1.0
     float    pos[3];           // 18 starts at (0, 1.5, -1.5)
     float    rot[4];           // 24 quaternion, starts at identity
     float    alpha;            // 34 visibility; > 0.5 means it takes input (FUN_00189f9c). Starts at 0
     float    scale;            // 38 starts at 1.0
-    float    f3c;              // 3c starts at 1.5. UNSURE: in FUN_0016133c it is set to distance / scale
+    float    f3c;              // 3c starts at 1.5. UNSURE: in fn_0016133c it is set to distance / scale
     float    usedWidthPx;      // 40 <= 0 means "use widthPx". Starts at -1
     float    usedHeightPx;     // 44 <= 0 means "use heightPx". Starts at -1
     float    f48, f4c;         // 48 start at 0
-    float    pos2[3];          // 50 (0, 1.5, -1.5): second copy of the pose (written together with pos in FUN_0016133c)
+    float    pos2[3];          // 50 (0, 1.5, -1.5): second copy of the pose (written together with pos in fn_0016133c)
     float    rot2[4];          // 5c starts at identity (bytes 68 = 1.0 is w)
     float    scale2;           // 6c starts at 1.0
     uint8_t  tail[16];         // 70 bytes 70..79 start at 0, 7a..7f are not written
 };
 
-extern void* PTR_FUN_001b71f8[];   // relocated pointer: destructor used for the two mutexes
-
-void _INIT_2() {
+// Runs once when the library is loaded, before JNI_OnLoad. No other object of the program has a constructor that needs to run
+// before or after it.
+__attribute__((constructor))
+void fn_0018c6a8_INIT_2() {
 
     zero(0x001bc148, 0xc);
     zero(0x001bc158, 0x14);
@@ -48,7 +53,7 @@ void _INIT_2() {
     zero(0x001bc1d8, 0x4209);
     zero(0x001c03e8, 0x8);
     zero(0x001c03f8, 0x13);
-    u8(0x001c040a, 1);   // canUploadAstc/compressed textures allowed (see FUN_00187284: 0 means a 1x1 grey stand-in)
+    u8(0x001c040a, 1);   // canUploadAstc/compressed textures allowed (see fn_00187284: 0 means a 1x1 grey stand-in)
     zero(0x001c040c, 0x1d);
     i32(0x001c040c, 4096);
     zero(0x001c042c, 0x5);
@@ -104,7 +109,7 @@ void _INIT_2() {
     i32(0x001c0c48, -1);
     zero(0x001c0c50, 0xe4);
     zero(0x001c0d38, 0x21);
-    u8(0x001c0d58, 1);   // byte: 1 = running on OpenXR, 0 = phone / VR box renderer (main loop picks FUN_0014a984 or FUN_00156c3c)
+    u8(0x001c0d58, 1);   // byte: 1 = running on OpenXR, 0 = phone / VR box renderer (main loop picks fn_0014a984 or fn_00156c3c)
     zero(0x001c0d5c, 0xa);
     i32(0x001c0d5c, 1920);   // int 1920: phone surface width
     i32(0x001c0d60, 1080);   // int 1080: phone surface height
@@ -232,24 +237,26 @@ void _INIT_2() {
 
     // g_001ce0b4 above is computed at run time here: 0.5f / g_001bbba0, with g_001bbba0 = 1.28f from .data.
 
-    __cxa_atexit((void(*)(void*))0x00137760, (void*)0x001bc010, (void*)0x001b3fc0);   // @0018cc5c application globals block
-    __cxa_atexit((void(*)(void*))0x001377e0, (void*)0x001bbe78, (void*)0x001b3fc0);   // @0018cca4 mutex used by nativeSteamGrab / nativeSteamGrabEnd
-    __cxa_atexit((void(*)(void*))*(void**)PTR_FUN_001b71f8, (void*)0x001ce618, (void*)0x001b3fc0);   // @0018cccc std::mutex (destructor through the pointer PTR_FUN_001b71f8)
-    __cxa_atexit((void(*)(void*))0x001377e4, (void*)0x001ce540, (void*)0x001b3fc0);   // @0018ccec vector
-    __cxa_atexit((void(*)(void*))0x0013cdcc, (void*)0x001cf380, (void*)0x001b3fc0);   // @0018cd4c environment mesh
-    __cxa_atexit((void(*)(void*))0x0013cdcc, (void*)0x001cf508, (void*)0x001b3fc0);   // @0018cdc8 prop mesh
-    __cxa_atexit((void(*)(void*))*(void**)PTR_FUN_001b71f8, (void*)0x001ce640, (void*)0x001b3fc0);   // @0018cdd8 std::mutex (same destructor)
-    __cxa_atexit((void(*)(void*))0x0013d07c, (void*)0x001ce558, (void*)0x001b3fc0);   // @0018cdf8 store hero vector (FUN_0013f1fc = nativeSetStoreHero appends)
-    __cxa_atexit((void(*)(void*))0x0013d094, (void*)0x001ce668, (void*)0x001b3fc0);   // @0018ce1c mesh buffers
-    __cxa_atexit((void(*)(void*))0x0013d094, (void*)0x001ce690, (void*)0x001b3fc0);   // @0018ce3c mesh buffers
-    __cxa_atexit((void(*)(void*))0x0013d094, (void*)0x001ce6b8, (void*)0x001b3fc0);   // @0018ce58 mesh buffers
-    __cxa_atexit((void(*)(void*))0x0013d094, (void*)0x001ce6e0, (void*)0x001b3fc0);   // @0018ce78 mesh buffers
-    __cxa_atexit((void(*)(void*))0x0013d094, (void*)0x001ce708, (void*)0x001b3fc0);   // @0018ce94 mesh buffers
-    __cxa_atexit((void(*)(void*))0x0013d094, (void*)0x001ce730, (void*)0x001b3fc0);   // @0018ceb4 mesh buffers
-    __cxa_atexit((void(*)(void*))0x0013d0ac, (void*)0x001cea28, (void*)0x001b3fc0);   // @0018cf98 MetaAvatar
-    __cxa_atexit((void(*)(void*))0x0013d120, (void*)0x001ce7d8, (void*)0x001b3fc0);   // @0018cfac room light / dim state with a mutex at +0
-    __cxa_atexit((void(*)(void*))0x0013d124, (void*)0x001ced28, (void*)0x001b3fc0);   // @0018d008 sky state with a mutex at +0
-    __cxa_atexit((void(*)(void*))0x0013d158, (void*)0x001cf090, (void*)0x001b3fc0);   // @0018d0a4 boundary (guardian) state with a mutex at +0
-    __cxa_atexit((void(*)(void*))0x0013e708, (void*)0x001cef58, (void*)0x001b3fc0);   // @0018d120 still-picture capture state with a mutex
-    __cxa_atexit((void(*)(void*))0x0013e748, (void*)0x001ce930, (void*)0x001b3fc0);   // @0018d1b0 camera / AHardwareBuffer state
+    // The original also registers the destructors of these objects with __cxa_atexit (they run only when the library is
+    // unloaded, which Android does not do for an app), in this order. Not done here:
+    //   g_001bc010  application globals block
+    //   g_001bbe78  mutex used by nativeSteamGrab / nativeSteamGrabEnd
+    //   g_001ce618  std::mutex (destructor through the pointer PTR_fn_001b71f8)
+    //   g_001ce540  vector
+    //   g_001cf380  environment mesh
+    //   g_001cf508  prop mesh
+    //   g_001ce640  std::mutex (same destructor)
+    //   g_001ce558  store hero vector (fn_0013f1fc = nativeSetStoreHero appends)
+    //   g_001ce668  mesh buffers
+    //   g_001ce690  mesh buffers
+    //   g_001ce6b8  mesh buffers
+    //   g_001ce6e0  mesh buffers
+    //   g_001ce708  mesh buffers
+    //   g_001ce730  mesh buffers
+    //   g_001cea28  MetaAvatar
+    //   g_001ce7d8  room light / dim state with a mutex at +0
+    //   g_001ced28  sky state with a mutex at +0
+    //   g_001cf090  boundary (guardian) state with a mutex at +0
+    //   g_001cef58  still-picture capture state with a mutex
+    //   g_001ce930  camera / AHardwareBuffer state
 }

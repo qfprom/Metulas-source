@@ -22,7 +22,7 @@ extern GLuint g_001ce0a4;                       // unit cube, 36 vertices
 extern GLuint g_001ce328;                       // program the locations belong to
 extern GLint  g_001ce32c, g_001ce330, g_001ce334, g_001ce338, g_001ce33c, g_001ce340, g_001ce344, g_001ce348, g_001ce34c,
               g_001ce350, g_001ce354;
-GLuint fn_0015f970(const char* vs, const char* fs);
+GLuint fn_0015f970_linkProgram(const char* vs, const char* fs);
 
 // @00170cdc
 void fn_00170cdc(float dt) {
@@ -111,7 +111,7 @@ bool fn_00176f80(Vec3 eye, float fade, const float* viewProj) {
     if (p[0] < 0.5f || !g_001cede0) return false;
     const bool picture = g_001cee04 != 0 && p[0] > 1.5f;
     if (g_001cedfc == 0) {
-        g_001cedfc = fn_0015f970(kFrameSkyVS, kFrameSkyFS);
+        g_001cedfc = fn_0015f970_linkProgram(kFrameSkyVS, kFrameSkyFS);
         buildNoise();
     }
     glDisable(GL_DEPTH_TEST);

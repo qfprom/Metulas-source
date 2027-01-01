@@ -158,7 +158,7 @@ public abstract class f1 {
         long own;
         try {
             helper = context.getPackageManager()
-                .getPackageInfo("com.stormwiwormpi.metulas.games32", 0).getLongVersionCode();
+                .getPackageInfo("com.claude.metaulas.games32", 0).getLongVersionCode();
             own = context.getPackageManager()
                 .getPackageInfo(context.getPackageName(), 0).getLongVersionCode();
         } catch (Throwable t) {
@@ -379,7 +379,7 @@ public abstract class f1 {
                 // go on
             }
             ((ActivityManager) context.getSystemService("activity"))
-                .killBackgroundProcesses("com.stormwiwormpi.metulas.games32");
+                .killBackgroundProcesses("com.claude.metaulas.games32");
             if (pkg != null) {
                 return true;
             }

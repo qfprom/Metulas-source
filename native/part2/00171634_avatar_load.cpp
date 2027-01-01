@@ -1,8 +1,8 @@
 // Avatar loader. File: assets "avatars/av_%02d.av3".
 #include "avatar_state.h"
 
-std::vector<uint8_t> fn_0015fd50(const char* asset);           // read a bundled asset (part 1)
-GLuint fn_0015f970(const char* vs, const char* fs);
+std::vector<uint8_t> fn_0015fd50_loadAsset(const char* asset);           // read a bundled asset (part 1)
+GLuint fn_0015f970_linkProgram(const char* vs, const char* fs);
 void fn_00187014(MetaAvatar* a);                               // delete its GL objects
 GLuint fn_00187284(const uint8_t** cursor, const uint8_t* end, GLenum format);   // texture with mip chain
 
@@ -19,7 +19,7 @@ bool fn_00171634(MetaAvatar* a, unsigned idIn) {
     fn_00187014(a);
     char name[64];
     snprintf(name, sizeof name, "avatars/av_%02d.av3", id);
-    std::vector<uint8_t> file = fn_0015fd50(name);
+    std::vector<uint8_t> file = fn_0015fd50_loadAsset(name);
     const int* h = (const int*)file.data();
     if (file.size() < 0x30 || h[0] != 0x4d335641) {
         __android_log_print(6, "Metulas", "MetaAvatar: failed to load %s (%zu bytes)", name, file.size());
@@ -84,7 +84,7 @@ bool fn_00171634(MetaAvatar* a, unsigned idIn) {
         // Mean brightness of skin, hair and outfit, so that the colour picker can recolour them.
         // The base texture is drawn into a 128x128 RGBA8 target (gamma 2.2) and read back.
         if (g_001cdefc == 0) {
-            g_001cdefc = fn_0015f970(
+            g_001cdefc = fn_0015f970_linkProgram(
 R"(#version 300 es
 out vec2 vUV;
 void main() {

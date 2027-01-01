@@ -13,7 +13,7 @@ public class HostActivity extends Activity {
         super.onCreate(state);
         try {
             this.startActivity(new Intent()
-                    .setClassName("com.stormwiwormpi.metulas", "com.stormwiwormpi.metulas.MainActivity")
+                    .setClassName("com.claude.metaulas", "com.stormwiwormpi.metulas.MainActivity")
                     .addFlags(0x10000000));
         } catch (ActivityNotFoundException ignored) {
         }

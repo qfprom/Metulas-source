@@ -61,9 +61,14 @@ public final float C1(Canvas canvas, float left, float right, float top) {
     boolean virtualHome = this.v3() == 0;
     int count = this.s3();
     float radius = (float) (v57 ? 14 : 4) * 2.0f;
+    int shown = 0;
     for (int i = 0; i < count; i++) {
-        float x = (cellW + 18.0f) * (float) (i % 3) + left;
-        float cellY = (cellH + 18.0f) * (float) (i / 3) + gridTop;
+        if (i >= 7 && i < 12) { // LEFT OUT: the homes of Home 1.0, Rift and Steam
+            continue;
+        }
+        float x = (cellW + 18.0f) * (float) (shown % 3) + left;
+        float cellY = (cellH + 18.0f) * (float) (shown / 3) + gridTop;
+        shown++;
         RectF cell = new RectF(x, cellY, x + cellW, cellY + cellH);
         float cellTop = cell.top;
         RectF thumb = new RectF(cell.left, cellTop, cell.right, cellTop + thumbH);
@@ -122,7 +127,9 @@ public final float C1(Canvas canvas, float left, float right, float top) {
             }
         }
     }
-    if (count < 256) {
+    boolean canAdd = count < 256;
+    count = shown;
+    if (canAdd) {
         float addX = (cellW + 18.0f) * (float) (count % 3) + left;
         float addY = (cellH + 18.0f) * (float) (count / 3) + gridTop;
         RectF addRect = new RectF(addX, addY, addX + cellW, addY + cellH);

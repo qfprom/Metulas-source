@@ -22,7 +22,7 @@ static {
             new z4(7, "v50 Meta Quest (2023)", "v50 (Meta Quest)", "Classic layout and bottom window bar \u00b7 Round buttons \u00b7 v57 teal colours")
         };
     // MENU_VERSION_ORDER: order on the version page
-    N9 = new int[] {0, 7, 1, 2, 3, 4, 5, 6};
+    N9 = new int[] {0, 7, 1, 2, 3}; // LEFT OUT: 4 Home 1.0, 5 Rift, 6 Steam
     // REFRESH_RATES: refresh rates in Hz, index 0 = default 90
     O9 = new float[] {90.0f, 72.0f, 80.0f, 90.0f, 120.0f};
     // DESKTOP_SHORTCUTS: {id, name, icon number, page}

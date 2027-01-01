@@ -367,7 +367,7 @@ public final class O implements Runnable {
                     session.fsync(out);
                 }
             }
-            Intent status = new Intent("com.stormwiwormpi.metulas.INSTALL_STATUS").setPackage(shell.X0.getPackageName());
+            Intent status = new Intent("com.claude.metaulas.INSTALL_STATUS").setPackage(shell.X0.getPackageName());
             int flags = (Build.VERSION.SDK_INT >= 31 ? 33554432 : 0) | 134217728; // MUTABLE, UPDATE_CURRENT
             IntentSender sender = PendingIntent.getBroadcast(shell.X0, id, status, flags).getIntentSender();
             session.commit(sender);

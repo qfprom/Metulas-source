@@ -29,7 +29,7 @@ extern float g_001cdfb8, g_001cdfbc, g_001cdfc0;   // cached: largest inner circ
 extern Vec3  g_001bbd50;  extern Quat g_001bbd5c;  // head
 
 // @0013d3a4  48 points on a circle
-static std::vector<Vec2> circle48(float cx, float cz, float r) {
+std::vector<Vec2> fn_0013d3a4(float cx, float cz, float r) {
     std::vector<Vec2> v;
     for (int i = 0; i < 48; i++) { float a = i * 6.2831855f / 48.0f; v.push_back({cx + cosf(a) * r, cz + sinf(a) * r}); }
     return v;
@@ -47,7 +47,7 @@ JFN(void, nativeGuardDo)(JNIEnv*, jclass, jint cmd, jfloat v) {
     switch (cmd) {
         case 1:                                         // round stationary area, radius v
             g_001cf150.clear();
-            g_001cf108 = circle48(g_001cf1a4.x, g_001cf1a4.z, v);
+            g_001cf108 = fn_0013d3a4(g_001cf1a4.x, g_001cf1a4.z, v);
             g_001cf190 = {9.0f, 9.0f, 9.0f}; g_001cf138 = true; g_001cf120.clear();
             break;
         case 2:                                         // forget the boundary

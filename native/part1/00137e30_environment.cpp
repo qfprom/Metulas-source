@@ -27,7 +27,7 @@ struct FileView {
 };
 
 // @0013a870
-static bool openFile(FileView* f, const char* path) {
+bool fn_0013a870_openFile(FileView* f, const char* path) {
     if (path[0] == '/') {
         int fd = open(path, O_CLOEXEC);
         if (fd < 0) { LOGE("missing file %s", path); return false; }
@@ -55,7 +55,7 @@ static bool openFile(FileView* f, const char* path) {
 }
 
 // @0013beb4
-static void closeFile(FileView* f) {
+void closeFile(FileView* f) {
     if (f->asset) AAsset_close(f->asset);
     if (f->map) munmap(f->map, f->size);
     std::vector<uint8_t>().swap(f->owned);
@@ -64,7 +64,7 @@ static void closeFile(FileView* f) {
 // Texture part of 00137e30 (inline there). KTX 1.1 with ASTC or plain data, else Java decodeAsset().
 static GLuint loadEnvTexture(const std::string& path, int maxTex) {
     FileView f; GLuint tex = 0;
-    if (openFile(&f, path.c_str()) && f.size >= 12) {
+    if (fn_0013a870_openFile(&f, path.c_str()) && f.size >= 12) {
         const int32_t* h = (const int32_t*)f.data;
         if (memcmp(f.data, "\xABKTX 11", 7) != 0) {
             jstring s = g_001bc018->NewStringUTF(path.c_str());
@@ -137,7 +137,7 @@ bool fn_00137e30_loadEnvironment(Environment* env, const char* name, int maxTex)
     if (!name || !*name) return false;
     std::string dir = name[0] == '/' ? std::string(name) : std::string("env/") + name;   // @00137ebc
     FileView f;
-    bool opened = openFile(&f, (dir + "/scene.bin").c_str());
+    bool opened = fn_0013a870_openFile(&f, (dir + "/scene.bin").c_str());
     const int32_t* p = (const int32_t*)f.data;
     if (!opened || f.size < 16 || p[0] != 0x53303456) { LOGE("bad scene %s", name); closeFile(&f); return false; }
     if (p[1] != 2) { LOGE("scene %s: unsupported version", name); closeFile(&f); return false; }
@@ -487,3 +487,8 @@ void fn_0013c774_unloadEnvironment(Environment* env) {
     Environment empty{}; empty.radius = 100.0f;
     *env = std::move(empty);
 }
+
+// Same function as seen from part 2: MappedAsset has the layout of FileView.
+struct MappedAsset { uint8_t storage[0x28]; const void* data; size_t size; };
+static_assert(sizeof(MappedAsset) == sizeof(FileView), "MappedAsset");
+bool fn_0013a870_mapAsset(MappedAsset* out, const char* name) { return fn_0013a870_openFile((FileView*)out, name); }
