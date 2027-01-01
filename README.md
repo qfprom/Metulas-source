@@ -13,8 +13,8 @@ Android code is converted but not compiled yet, and the native code is still bei
 | | Metulas v14 | This port |
 | --- | --- | --- |
 | Quest menus (v1, v17, v44, v50, v57) | Yes | Yes |
-| SteamVR menu, Steam pages and sounds, Steam Frame controllers | Yes | Left out |
-| Oculus Home 1.0 and Rift Core 2.0 menus | Yes | Left out |
+| SteamVR menu, Steam pages and sounds, Steam Frame controllers | Yes | Left out, may be added later |
+| Oculus Home 1.0 and Rift Core 2.0 menus | Yes | Left out, may be added later |
 | Signing check | Closes itself if the APK is not signed with the original key | Left out, why was this even here in the 1st place |
 
 Everything else is meant to work the same way.
