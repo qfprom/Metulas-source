@@ -79,8 +79,7 @@ void fn_0012a7b4_resetState() {
     g_0019a3d0 = false;
     memset(&g_0019a3d8, 0, sizeof g_0019a3d8);
     g_0019a4c8 = g_0019a4c9 = g_0019a4ca = g_0019a4cb = false;
-    g_0019a4cc = g_0019a4cd = g_0019a4ce = g_0019a4cf = false;
-    g_0019a4d0 = false;
+    g_0019a4cc = g_0019a4cd = g_0019a4ce = false;             // g_0019a4cf and g_0019a4d0 keep their value, as in the original
     g_0019a4d8 = g_0019a4e0 = XR_NULL_HANDLE;
     g_0019a4e8 = g_0019a4f0 = XR_NULL_HANDLE;
     memset(&g_0019a4f8, 0, sizeof g_0019a4f8);

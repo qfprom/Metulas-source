@@ -21,7 +21,7 @@ void fn_00171028() {
     const uint64_t key = (uint64_t)id | ((long)g_001c0cdc & 0x3fUL) << 6 | ((long)g_001c0ce0 & 0x3fUL) << 12 |
                          ((long)g_001c0ce4 & 0x3fUL) << 18 | ((long)g_001c0cf4 & 0xffffUL) << 24 |
                          ((long)g_001c0cf8 & 0xffffUL) << 40 |
-                         (uint64_t)((uint32_t)(long)(g_001c0cf0 * 100.0f) ^ ((uint32_t)(long)g_001c0cfc & 0xf)) << 56;
+                         (uint64_t)((uint32_t)lroundf(g_001c0cf0 * 100.0f) ^ ((uint32_t)(long)g_001c0cfc & 0xf)) << 56;
     if (g_001cdf57 && key == g_001ce4b8) return;
 
     if (g_001ce2f0 == 0) {
@@ -107,8 +107,8 @@ void fn_00172070(Vec3 head, Quat headRot, float dt, MetaAvatar* a, int stage, bo
     }
     const Quat body{0, sinf(a->introYaw * 0.5f), 0, cosf(a->introYaw * 0.5f)};
     const auto noise = [&](int k) {             // new value 28 times per second
-        const float v = sinf((float)(int)(a->introTime * 28.0f) * 78.233f + (float)k * 12.9898f) * 43758.547f;
-        return (v - (float)(int)v) * 2.0f - 1.0f;                                          // the cast cuts towards 0
+        const float v = sinf(floorf(a->introTime * 28.0f) * 78.233f + (float)k * 12.9898f) * 43758.547f;
+        return (v - floorf(v)) * 2.0f - 1.0f;                                          // -1 .. 1
     };
     const auto about = [](int axis, float angle) {
         Quat q{0, 0, 0, cosf(angle * 0.5f)};

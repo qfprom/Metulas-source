@@ -104,16 +104,16 @@ static void paintWindow(const CaptureWindowFields& w, const CaptureCamera& camer
                              &camera, uv, &picture, w.tint);
         return;
     }
-    const int strips = std::min(std::max(static_cast<int>(w.angle / 0.07f), 1), 48);
+    const int strips = std::min(std::max(static_cast<int>(ceilf(w.angle / 0.07f)), 1), 48);
+    const float count = static_cast<float>(strips);
     for (int i = 0; i < strips; ++i) {
-        const float f0 = static_cast<float>(i) / static_cast<float>(strips);
-        const float f1 = static_cast<float>(i + 1) / static_cast<float>(strips);
-        const float a0 = (f0 - 0.5f) * w.angle, a1 = (f1 - 0.5f) * w.angle;
-        // w.position is the axis of the cylinder
-        const Vec3 p0 = add(w.position, rotate(w.orientation, {sinf(a0) * w.radius, 0.0f, -(cosf(a0) * w.radius)}));
-        const Vec3 p1 = add(w.position, rotate(w.orientation, {sinf(a1) * w.radius, 0.0f, -(cosf(a1) * w.radius)}));
-        const float uv[4] = {w.u0 + (w.u1 - w.u0) * f0, w.v0, w.u0 + (w.u1 - w.u0) * f1, w.v1};
-        fn_0015aef0_drawQuad(mul(add(p0, p1), 0.5f), mul(sub(p1, p0), 0.5f), halfY, pixels, width, height, &camera, uv, &picture, w.tint);
+        const float a0 = w.angle * (static_cast<float>(i) / count - 0.5f), a1 = w.angle * (static_cast<float>(i + 1) / count - 0.5f);
+        const float x0 = w.radius * sinf(a0), z0 = -(w.radius * cosf(a0)), x1 = w.radius * sinf(a1), z1 = -(w.radius * cosf(a1));
+        // w.position is the axis of the cylinder. Middle and half width are found before the position is added, which keeps them exact.
+        const Vec3 middle = add(w.position, rotate(w.orientation, {(x0 + x1) * 0.5f, 0.0f, (z0 + z1) * 0.5f}));
+        const Vec3 halfX = rotate(w.orientation, {(x1 - x0) * 0.5f, 0.0f, (z1 - z0) * 0.5f});
+        const float uv[4] = {w.u0 + (w.u1 - w.u0) * static_cast<float>(i) / count, w.v0, w.u0 + (w.u1 - w.u0) * static_cast<float>(i + 1) / count, w.v1};
+        fn_0015aef0_drawQuad(middle, halfX, halfY, pixels, width, height, &camera, uv, &picture, w.tint);
     }
 }
 

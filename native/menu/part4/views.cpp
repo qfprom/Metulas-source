@@ -12,7 +12,7 @@ EXPORT xrEnumerateViewConfigurationViews(XrInstance instance, XrSystemId system,
         const uint32_t n = *count < cap ? *count : cap;
         const float side = sqrtf(clampf(g_0019a7bc, 0.2f, 2.0f));
         auto scaled = [&](uint32_t size, uint32_t limit) {
-            uint32_t v = ((uint32_t)(int64_t)(side * (float)size) + 3) & ~3u;
+            uint32_t v = ((uint32_t)lroundf(side * (float)size) + 3) & ~3u;
             if (limit == 0) limit = 3072;
             if (v >= limit) v = limit;
             return v < 513 ? 512u : v;                  // the minimum wins over the limit

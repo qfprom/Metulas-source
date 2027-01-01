@@ -10,8 +10,11 @@ Reverse engineered https://github.com/stormwiwormPI/Metulas because theres no re
 ## What's different from Metulas?
 
 As little as possible. The goal is to match Metulas v14 first and add our own things later. The app builds from
-this source and runs. `libmetulas_menu.so`, `libmetulas_xr.so` and the game shim are still the original files with only the
-package name changed; they are being reverse engineered now.
+this source and runs. `libv40shell.so`, `libmetulas_xr.so` and `libmetulas_menu.so` are built from source
+(`native/`). Two pieces are still the original files with only the package name changed: the game shim in the asset pack
+(described in `native/menu/part5/SHIM.md`) and the 32-bit `libmetulas_menu.so` in `games32.apk`, because the source only builds
+for 64-bit. `tools/compare/` runs the original and our build of the xr and menu libraries in an emulator with the same random input and compares
+every call they make.
 
 | | Metulas v14 | This port |
 | --- | --- | --- |

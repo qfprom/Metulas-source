@@ -116,7 +116,7 @@ void fn_0015aef0_drawQuad(Vec3 centre, Vec3 halfX, Vec3 halfY, uint8_t* pixels, 
             const int du = static_cast<int>((u1 - u0) * 65536.0f / steps), dv16 = static_cast<int>((v1 - v0) * 65536.0f / steps);
             auto* out = reinterpret_cast<uint32_t*>(pixels) + static_cast<ptrdiff_t>(w) * row + x;
             for (; x < stop; ++x, ++out, u += du, v += dv16) {
-                const int sx = u >> 16, sy = v >> 16;
+                const int sx = std::min(u >> 16, pw - 1), sy = std::min(v >> 16, ph - 1);
                 const int sx1 = std::min(sx + 1, pw - 1), sy1 = std::min(sy + 1, ph - 1);
                 const uint32_t* r0 = source + static_cast<ptrdiff_t>(pw) * (picture->flip ? ph - 1 - sy : sy);
                 const uint32_t* r1 = source + static_cast<ptrdiff_t>(pw) * (picture->flip ? ph - 1 - sy1 : sy1);

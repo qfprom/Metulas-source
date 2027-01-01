@@ -507,9 +507,11 @@ def MODEL(r, fl):
 
 
 START, SIZE = 0x18F4A0, 0x17180
-SKIP = [(0x18F778, 0x18F7E0), (0x1A4488, 0x1A448C), (0x1A4498, 0x1A44B8), (0x1A5608, 0x1A5AD0)] + [(0x1A4FB8, 0x1A4FC0), (0x1A5028, 0x1A5030), (0x1A5098, 0x1A50A0), (0x1A5108, 0x1A5110)]
-# C++ runtime, guards of local statics, the picture cache of the capture thread (a local static elsewhere in the build), padding of the wall layers
-def near(a, b): return a == b or (math.isfinite(a) and math.isfinite(b) and abs(a - b) <= 3e-4 * max(1.0, abs(a), abs(b)))
+SKIP = [(0x18F778, 0x18F7E0), (0x1A4488, 0x1A448C), (0x1A4498, 0x1A44B8), (0x1A44D0, 0x1A44E8), (0x1A5608, 0x1A5AD0), (0x1A5AD8, 0x1A5B50)] + [(0x1A4FB8, 0x1A4FC0), (0x1A5028, 0x1A5030), (0x1A5098, 0x1A50A0), (0x1A5108, 0x1A5110)]
+# C++ runtime, guards of local statics, the vector of floats of frame_scene.cpp and the picture cache of the capture thread (local statics elsewhere in the build), padding of the wall layers
+def near(a, b): return a == b or (math.isfinite(a) and math.isfinite(b) and abs(a - b) <= 3e-5 * max(1.0, abs(a), abs(b)))
+def nearbits(c, d):                                             # four bytes that may be a float; whole numbers look like tiny floats and must be equal
+    x, y = U("<f", c)[0], U("<f", d)[0]; return c == d or (not any(0 < abs(t) < 1e-30 for t in (x, y)) and near(x, y))
 SOFT = [0]
 def same(a, b):
     if a == b: return True
@@ -525,8 +527,8 @@ def same(a, b):
     if isinstance(a, bytes):
         if len(a) != len(b): return False
         SOFT[0] += 1
-        if len(a) < 64 and all(any(near(U("<f", a[o:o + 4])[0], U("<f", b[o:o + 4])[0]) for o in range(max(0, i - 3), min(i, len(a) - 4) + 1)) for i in range(len(a)) if a[i] != b[i]): return True    # packed messages
-        if len(a) % 4 == 0 and len(a) < 1 << 17 and all(c == d or near(c, d) for c, d in zip(U(f"<{len(a) // 4}f", a), U(f"<{len(b) // 4}f", b))): return True
+        if len(a) < 64 and all(any(nearbits(a[o:o + 4], b[o:o + 4]) for o in range(max(0, i - 3), min(i, len(a) - 4) + 1)) for i in range(len(a)) if a[i] != b[i]): return True    # packed messages
+        if len(a) % 4 == 0 and len(a) < 1 << 17 and all(nearbits(a[o:o + 4], b[o:o + 4]) for o in range(0, len(a), 4) if a[o:o + 4] != b[o:o + 4]): return True
         d = [(c, k) for c, k in zip(a, b) if c != k]; return len(a) > 5000 and (len(d) < len(a) * .005 or len(d) < len(a) * .01 and all(abs(c - k) < 3 for c, k in d))    # painted pictures: the panels are noise, so a rounded position changes single pixels
     return False
 def globals_differ(p, q, shift):
@@ -539,7 +541,7 @@ def globals_differ(p, q, shift):
         for o in (0, 4):
             if at + o == 0x1A4488: continue
             c, d = a[i + o:i + o + 4], b[i + o:i + o + 4]
-            if c != d and not near(U("<f", c)[0], U("<f", d)[0]): out.append((f"{at + o:08x}", c.hex(), d.hex(), U("<f", c)[0], U("<f", d)[0]))
+            if not nearbits(c, d): out.append((f"{at + o:08x}", c.hex(), d.hex(), U("<f", c)[0], U("<f", d)[0]))
     return out
 
 

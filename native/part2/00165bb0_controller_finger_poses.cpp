@@ -64,7 +64,7 @@ void fn_00165bb0(float dt) {
             if (deg < 0.0f) deg += 360.0f;
             const float sector = deg / 45.0f;
             const int i = (int)sector & 7;
-            fn_001814ac(sector - (float)(int)sector, tmp, P[16 + i], P[16 + (i + 1) % 8], 2, 5);
+            fn_001814ac(sector - floorf(sector), tmp, P[16 + i], P[16 + (i + 1) % 8], 2, 5);
             fn_001814ac(push, pose, P[15], tmp, 2, 5);
         } else {
             const int n = s == 0 && menuButton > 0.5f ? 14 : in(s, 0x78) > 0.5f ? 6 : 7;

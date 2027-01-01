@@ -117,7 +117,7 @@ static GLuint loadEnvTexture(const std::string& path, int maxTex) {
 
 // @0013bc0c  Puts triangle `index` into every grid cell its bounds touch. Skips triangles over 400 cells or more.
 static void addToGrid(float minX, float maxX, float minZ, float maxZ, std::vector<std::vector<int32_t>>* grid, int index) {
-    auto cell = [](float v) { int c = (int)(v + 32.0f); return c > 63 ? 63 : (c < 0 ? 0 : c); };
+    auto cell = [](float v) { int c = (int)floorf(v + 32.0f); return c > 63 ? 63 : (c < 0 ? 0 : c); };
     int x0 = cell(minX), x1 = cell(maxX), z0 = cell(minZ), z1 = cell(maxZ);
     if ((z1 - z0 + 1) * (x1 - x0 + 1) >= 0x191) return;
     for (int z = z0; z <= z1; z++) for (int x = x0; x <= x1; x++) (*grid)[z * 64 + x].push_back(index);
@@ -341,7 +341,7 @@ static bool hitGrid(Vec3 a, Vec3 b, const std::vector<NavTri>& tris, const std::
                     float slack, float tMax, bool faceRay, float* t, Vec3* hit, Vec3* normal) {
     if (tris.empty() || grid.empty()) return false;
     *t = 2.0f;
-    auto cell = [](float v) { int c = (int)(v + 32.0f); return c > 63 ? 63 : (c < 0 ? 0 : c); };
+    auto cell = [](float v) { int c = (int)floorf(v + 32.0f); return c > 63 ? 63 : (c < 0 ? 0 : c); };
     int x0 = cell(fminf(a.x, b.x)), x1 = cell(fmaxf(a.x, b.x)), z0 = cell(fminf(a.z, b.z)), z1 = cell(fmaxf(a.z, b.z));
     float lo = fminf(a.y, b.y) - slack, hi = fmaxf(a.y, b.y) + slack;
     Vec3 d = b - a; bool found = false;

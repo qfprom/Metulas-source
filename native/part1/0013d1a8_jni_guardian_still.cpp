@@ -141,7 +141,7 @@ JFN(void, nativeGuardLook)(JNIEnv* e, jclass, jfloatArray look) {
     if (!look || e->GetArrayLength(look) < 17) return;
     float v[17]; e->GetFloatArrayRegion(look, 0, 17, v);
     std::lock_guard<std::mutex> l(g_001cf090);
-    g_001cf148++; g_001cf0bc = (int)v[0]; memcpy(g_001cf0c0, v + 1, 64);
+    g_001cf148++; g_001cf0bc = (int)lroundf(v[0]); memcpy(g_001cf0c0, v + 1, 64);
 }
 
 // @0013de10  saved boundary: x, z pairs
