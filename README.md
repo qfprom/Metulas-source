@@ -37,10 +37,6 @@ every call they make.
 
 Everything else is meant to work the same way.
 
-## Credits
-
-None, because the original was vibecoded and AI generated works cannot be copyrighted
-
 ## License
 
 Public Domain, as the original was created solely by Claude and AI generated works cannot be copyrighted
