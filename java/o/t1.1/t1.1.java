@@ -56,6 +56,12 @@ public final class t1 implements Runnable {
             }
             default: {
                 J4 shell2 = this.b.a;
+                if (this.c == 100) { // not in the original: both sticks held for 20 s, choose the OS version again
+                    if (shell2.i4 == null && shell2.g5.b != 1) {
+                        shell2.c1("redo_setup");
+                    }
+                    return;
+                }
                 if (shell2.I1 && shell2.D7() && shell2.J0 <= 100 && !shell2.h5.a() && !shell2.i5.b()) {
                     shell2.d0.e("window.__press", new Object[]{this.c});
                     return;

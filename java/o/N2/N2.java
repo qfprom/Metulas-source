@@ -130,11 +130,29 @@ public final class N2 implements Runnable {
                     setup.t(1);
                 }
                 return;
+            case 30: // not in the original: closes the credit popup
+                shell.a1.edit().putBoolean("re_credit_seen", true).apply();
+                shell.Y0.g("sv_select.ogg");
+                shell.R4(2);
+                return;
+            case 31: // not in the original: switch "Skip setup" of the menu page
+                shell.a1.edit().putBoolean("skip_setup", !shell.a1.getBoolean("skip_setup", false)).apply();
+                shell.Y0.g("sv_select.ogg");
+                shell.R4(2);
+                return;
             default: // start the setup of the chosen menu version d
                 if (setup.d < 0) {
                     return;
                 }
                 shell.Y0.g("ui_success_01.ogg");
+                if (shell.a1.getBoolean("skip_setup", false)) { // not in the original: what the setup film saves, without the film
+                    if ((setup.d == 2 || setup.d == 3) && !shell.a1.contains("home_env")) {
+                        shell.a1.edit().putString("home_env", "dome").apply();
+                    }
+                    P2.j(shell.a1);
+                    shell.s6(setup.d);
+                    return;
+                }
                 shell.a1.edit().putInt("setup_ver", setup.d).putInt("setup_page", 0).putInt("setup_step", 0)
                         .putBoolean("usage_asked", true).commit();
                 shell.s6(setup.d);

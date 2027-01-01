@@ -111,6 +111,25 @@ static void readBattery() {
 
 static void javaVoid(jmethodID m) { fn_00145a18_callVoid(g_001bc018, g_001bc020, m); fn_0014456c_clearException(); }
 
+// Not in the original: both sticks pressed in for 20 seconds open the choice of the OS version again (padButton 100).
+// Both controllers vibrate meanwhile, slowly getting stronger. Must be released before it can start again.
+static void versionHold(Controller& left, Controller& right) {
+    static double start = -1.0, pulse = 0.0;                                 // seconds, clock g_001c0c58
+    static bool done = false;
+    const double now = g_001c0c58;
+    if (FR[F_WEB_VIDEO] >= 0.5f || !(button(left, 0x74) > 0.5f && button(right, 0x74) > 0.5f)) { start = -1.0; done = false; return; }
+    if (done) return;
+    if (start < 0.0 || now < start) start = pulse = now;                     // the clock starts again with a new home
+    const float held = (float)(now - start), haptics = clamp01(FR[F_HAPTICS]);
+    done = held >= 20.0f;
+    if (haptics > 0.01f && (done || now >= pulse)) {
+        const float strength = done ? 1.0f : 0.15f + 0.55f * held / 20.0f;
+        for (int h = 0; h < 2; h++) fn_00168e28(haptics * strength, h, done ? 400000000 : 60000000);
+        pulse = now + 0.15;
+    }
+    if (done) { fn_00145a18_callVoid(g_001bc018, g_001bc020, g_001bc050, 100); fn_0014456c_clearException(); }
+}
+
 // Reads g_001c0c60 of the PREVIOUS frame: Java frame() comes later.
 void a984_input(FrameLocals& f) {
     const uint32_t flags = frameFlags();
@@ -118,6 +137,7 @@ void a984_input(FrameLocals& f) {
     if (f.focused) {
         readControllers(f.T);
         readBattery();
+        versionHold(L, R);
         if (flags & F_SWAP_THUMBSTICKS) { std::swap(L.stickX, R.stickX); std::swap(L.stickY, R.stickY); }
 
         bool menu = fn_00165470(g_001c05b8), back = fn_00165470(g_001c05c0);         // changed to pressed in this frame
@@ -174,6 +194,7 @@ void a984_input(FrameLocals& f) {
         if (menu) javaVoid(g_001bc040);                                      // menuButton()V
         if (back) javaVoid(g_001bc048);                                      // backButton()V
     } else {
+        button(L, 0x74) = button(R, 0x74) = 0.0f; versionHold(L, R);
         for (int h = 0; h < 2; h++) {
             Controller& c = g_001c0610[h];
             c.aimValid = 0; c.active = 0; c.squeeze = 0.0f; c.trigger = 0.0f;

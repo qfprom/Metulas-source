@@ -783,7 +783,8 @@ public final class P2 {
         } else {
             J4 j42 = this.a;
             j42.q3();
-            this.u(canvas, right, "Which menu do you want?", "Pick one. Nothing changes until you press Start Setup, and you can switch later.");
+            boolean skipSetup = j42.a1.getBoolean("skip_setup", false); // not in the original
+            this.u(canvas, right, "Which menu do you want?", skipSetup ? "Pick one. Nothing changes until you press Use Menu, and you can switch later." : "Pick one. Nothing changes until you press Start Setup, and you can switch later.");
             float f = (right - 72.0f - 3.0f * 20.0f) / 4.0f;
             float f2 = (height - 130.0f - 248.0f - 1.0f * 20.0f) / 2.0f;
             Bitmap bitmap;
@@ -831,17 +832,43 @@ public final class P2 {
             float top2 = height - 104.0f;
             float bottom2 = top2 + 62.0f;
             this.B(canvas, "su:back2", new RectF(72.0f, top2, 242.0f, bottom2), this.a.a1.getBoolean("setup_again", false) ? "Cancel" : "Back", false, true, new N2(this, 18));
+            // Not in the original: switch "Skip setup", goes straight to the menu without the setup film.
+            RectF skipRect = new RectF(262.0f, top2, 472.0f, bottom2);
+            this.a.w0(canvas, 2, "su:skipsetup", skipRect, 31.0f, 0xff17191d, 0xff23262c, new N2(this, 31));
+            RectF skipBox = new RectF(skipRect.left + 22.0f, skipRect.centerY() - 13.0f, skipRect.left + 48.0f, skipRect.centerY() + 13.0f);
+            if (skipSetup) {
+                this.a.z6(canvas, skipBox.left, skipBox.top, skipBox.right, skipBox.bottom, 7.0f, 0xff62d394);
+                this.a.M1(canvas, "check_alt_filled_24", skipBox.centerX(), skipBox.centerY(), 17.0f, 0xff0b0c0e);
+            } else {
+                this.a.C5(canvas, skipBox, 7.0f, 0xff9aa0a8, 2.0f);
+            }
+            this.a.f8(canvas, "Skip setup", skipBox.right + 14.0f, skipRect.centerY() + 7.0f, 20.0f, 0xfff2f3f5, this.p, Paint.Align.LEFT, 0.0f);
             int n7 = this.d;
             if (n7 >= 0) {
                 this.a.f8(canvas, (String) J4.M9[n7].b, right - 290.0f, top2 + 39.0f, 19.0f, 0xff9aa0a8, this.p, Paint.Align.RIGHT, 0.42f * width);
             }
-            this.B(canvas, "su:start", new RectF(right - 258.0f, top2, right, bottom2), "Start Setup", true, this.d >= 0, new N2(this, 19));
+            this.B(canvas, "su:start", new RectF(right - 258.0f, top2, right, bottom2), skipSetup ? "Use Menu" : "Start Setup", true, this.d >= 0, new N2(this, 19));
         }
         J4 j48 = this.a;
+        if (!j48.a1.getBoolean("re_credit_seen", false)) {
+            this.drawCredit(canvas, width, height);
+            return;
+        }
         if (!j48.M7) {
             return;
         }
         j48.h1(canvas, width, height);
+    }
+
+    // Not in the original: credit popup over the Metulas setup, shown until OK is pressed once. Same look as the login form (J4.h1).
+    private void drawCredit(Canvas canvas, float width, float height) {
+        this.a.i1[2].clear(); // nothing behind the popup can be clicked
+        this.a.z6(canvas, 0.0f, 0.0f, width, height, 26.0f, 0xc4000000);
+        RectF box = new RectF((width - 600.0f) / 2.0f, (height - 240.0f) / 2.0f, (width + 600.0f) / 2.0f, (height + 240.0f) / 2.0f);
+        this.a.z6(canvas, box.left, box.top, box.right, box.bottom, 20.0f, 0xff17191d);
+        this.a.C5(canvas, box, 20.0f, 0x2affffff, 1.5f);
+        this.a.f8(canvas, "RE by 0x11xera + claude", box.centerX(), box.top + 96.0f, 34.0f, 0xfff2f3f5, this.q, Paint.Align.CENTER, 536.0f);
+        this.B(canvas, "su:credit", new RectF(box.centerX() - 100.0f, box.bottom - 90.0f, box.centerX() + 100.0f, box.bottom - 34.0f), "OK", true, true, new N2(this, 30));
     }
 
     // Draws the v1 steps 30 to 35: language, phone app, updating, fit film, safety warning, Guardian card. Suggested name: drawV1Step.
