@@ -119,7 +119,7 @@ void fn_00160274_layoutWindows(bool snap) {
         float g = windowFactor(i);
         float sideW = P[i].visW > 0 && P[i].pxW > 0 ? scale * g * (P[i].visW / P[i].pxW) * P[i].widthM : scale * 1.28f;
         float a = n ? atanf((gap + mainW * 0.5f) / r) + atanf(sideW * 0.5f / r)
-                    : (gap + sideW * 0.5f + mainW * 0.5f) / r;
+                    : (gap + sideW * 0.5f + mainW * 0.5f) / fmaxf(r, 0.4f);
         if (i == 5) a = -a;
         float yy = s * (y - size * g * P[i].heightM * (halfBar(i, t & F_V57) / atLeast1(P[i].pxH)));
         HomePose& h = g_001ceb28[i];

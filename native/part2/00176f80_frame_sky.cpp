@@ -144,7 +144,7 @@ bool fn_00176f80(Vec3 eye, float fade, const float* viewProj) {
     glUniformMatrix4fv(g_001ce32c, 1, 0, viewProj);
     glUniform3f(g_001ce330, eye.x, eye.y, eye.z);
     glUniform3fv(g_001ce334, 4, c);
-    const float w = fmaxf(fminf(p[15] * 0.67f, 100.0f), 0.0025f);
+    const float w = fmaxf(fminf(fmaxf(p[15], 0.01f) * 0.67f, 100.0f), 0.0025f);
     glUniform4f(g_001ce338, 1.0f / w, 1.0f / w * 0.25f, p[20], (1.0f - g_001cedf8) * 6.0f);
     glUniform4f(g_001ce33c, (float)g_001cede8, g_001cee0c, p[19] * fade, 0.0f);
     const float a = p[13] * 0.01745329f;

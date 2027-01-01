@@ -51,8 +51,8 @@ static void changeFov(float scale) {
     w.expH = w.gainH >= -0.0001f ? 1.65f : fminf((w.base + 0.85f) / -w.gainH, 1.65f);
     if (w.expH <= 1.05f) w.expH = 1.05f;
     w.gainV = clampf(atanf(scale * tanf(w.maxV)), 0.25f, 1.28f) / w.maxV - 1.0f - w.base;
-    w.expV = 2.0f;                                      // no lower limit here, unlike expH
-    if (w.gainV < -0.0001f) w.expV = fminf((w.base + 0.85f) / -w.gainV, 2.0f);
+    w.expV = 2.0f;
+    if (w.gainV < -0.0001f) w.expV = clampf((w.base + 0.85f) / -w.gainV, 1.05f, 2.0f);
     auto bend = [&](float a, float max, float gain, float exponent) {
         return a * (w.base + 1.0f + powf(fmaxf(fabsf(a) / max, 1e-6f), exponent - 1.0f) * gain);
     };

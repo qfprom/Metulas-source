@@ -6,7 +6,7 @@ from unicorn.arm64_const import *
 
 X = [UC_ARM64_REG_X0 + i for i in range(29)] + [UC_ARM64_REG_X29, UC_ARM64_REG_X30]
 S = [UC_ARM64_REG_S0 + i for i in range(32)]
-LIB, STUB, HEAP, STACK, TLS, END = 0x10000000, 0x20000000, 0x30000000, 0x60000000, 0x68000000, 0x6F000000
+LIB, STUB, HEAP, STACK, TLS, END = (k << 28 for k in (0x101, 0x102, 0x110, 0x160, 0x168, 0x16F))    # above 4 GB, so that no float or count looks like a pointer
 M = (1 << 64) - 1
 f32 = lambda v: struct.unpack("<f", struct.pack("<f", v))[0]
 JNI = {6: "FindClass", 15: "ExceptionOccurred", 16: "ExceptionDescribe", 17: "ExceptionClear", 19: "PushLocalFrame", 20: "PopLocalFrame",

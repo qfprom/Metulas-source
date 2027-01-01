@@ -166,7 +166,7 @@ void fn_0014f204_layoutPanels(bool snap) {
             shown = panelScale * baseWidth * (p.usedW / static_cast<float>(p.texW)) * p.widthM;
         float angle;
         if (!wide) angle = atanf((gap + mainShown * 0.5f) / radius) + atanf(shown * 0.5f / radius);
-        else angle = (gap + shown * 0.5f + mainShown * 0.5f) / radius;
+        else angle = (gap + shown * 0.5f + mainShown * 0.5f) / fmaxf(radius, 0.4f);
         if (index == kRight) angle = -angle;  // 4 to the left, 5 to the right
 
         float py = y;

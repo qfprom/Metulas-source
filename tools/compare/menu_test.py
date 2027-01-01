@@ -1,6 +1,7 @@
 """Compares a build of libmetulas_menu.so with the original: same random game, same fake headset runtime and same fake home app.
 Every call to the runtime, GLES, Vulkan, Java and the home app is compared, then all global variables.
-python -I menu_test.py <original.so> <build.so> [first seed] [count] [-v]"""
+python -I menu_test.py <original.so> <build.so> [first seed] [count] [-v] [-c coverage.txt]
+Set PYTHONHASHSEED=0 so that every run plays the same games."""
 import math, random, struct, sys, zlib
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
@@ -30,6 +31,7 @@ class Thread:
 
 class Game(Emu):
     HEAP_SIZE = 0x2C000000
+    seen = None
     COUNT = {**{k: (v, 0) for k, v in GL.items()}, **{"rt:" + k: (v, 0) for k, v in RT.items()}, "glUniform1f": (1, 1), "glUniform2f": (1, 2), "glUniform3f": (1, 3), "glUniform4f": (1, 4),
              "glClearColor": (0, 4), "rt:xrRequestDisplayRefreshRateFB": (1, 1), "eglMakeCurrent": (4, 0), "shutdown": (2, 0), "close": (1, 0), "socket": (3, 0), "setpriority": (3, 0),
              "vkBindBufferMemory": (4, 0), "vkBindImageMemory": (4, 0), "vkCmdBindPipeline": (3, 0), "vkCmdDraw": (5, 0), "vkEndCommandBuffer": (1, 0), "vkBeginCommandBuffer": (1, 0),
@@ -64,6 +66,7 @@ class Game(Emu):
         o["pthread_detach"] = o["usleep_"] = lambda a, f: 0
         self.lib_name = self.text("/data/app/game/lib/arm64/libmetulas_menu.so")
         self.table = None; self.gles = True; self.log.clear()
+        if self.seen is not None: self.u.hook_add(UC_HOOK_BLOCK, lambda u, at, n, x: self.seen.add(at), begin=LIB, end=LIB + 0x80000)
 
     # threads: each runs until it has to wait, and goes on between two calls of the game
     def f_pthread_create(self, a, f):
@@ -159,11 +162,12 @@ class Game(Emu):
         if n == "vkCreateImageView": x = self.fmt_at(a[1] + 16, "<IxxxxQII4I5I")
         if n == "vkCreateShaderModule": x = self.r(self.r64(a[1] + 32), self.r64(a[1] + 24))
         if n == "vkCreateFramebuffer": x = self.fmt_at(a[1] + 16, "<IxxxxQIxxxxQIII")[:3] + self.fmt_at(a[1] + 48, "<III") + self.fmt_at(self.r64(a[1] + 40), "<Q")
-        if n == "vkCreateRenderPass": c = self.fmt_at(a[1] + 20, "<IQIxxxxQIxxxxQ"); x = self.r(c[1], 36 * c[0]), self.fmt_at(c[3], "<IIIxxxxQI"), self.r(c[5], 28 * c[4])
-        if n == "vkCreateDescriptorSetLayout": c = self.fmt_at(a[1] + 20, "<IQ"); x = [self.fmt_at(c[1] + 24 * i, "<IIIIQ") for i in range(c[0])]
-        if n == "vkCreateDescriptorPool": c = self.fmt_at(a[1] + 16, "<IIIxxxxQ"[:5] + "Q"); x = c[:3], self.r(c[3], 8 * c[2])
-        if n == "vkCreatePipelineLayout": c = self.fmt_at(a[1] + 20, "<IQIxxxxQ"); x = c[0], c[2], self.r(c[3], 12 * c[2])
+        if n == "vkCreateRenderPass": c = self.raw(a[1] + 20, "<IQIxxxxQIxxxxQ"); x = self.r(c[1], 36 * c[0]), self.fmt_at(c[3], "<IIIxxxxQI"), self.r(c[5], 28 * c[4])
+        if n == "vkCreateDescriptorSetLayout": c = self.raw(a[1] + 20, "<IQ"); x = [self.fmt_at(c[1] + 24 * i, "<IIIIQ") for i in range(c[0])]
+        if n == "vkCreateDescriptorPool": c = self.raw(a[1] + 16, "<IIIxxxxQ"); x = c[:3], self.r(c[3], 8 * c[2])
+        if n == "vkCreatePipelineLayout": c = self.raw(a[1] + 20, "<IQIxxxxQ"); x = c[0], c[2], self.r(c[3], 12 * c[2])
         self.log.append((n, x)); self.w64(a[3], self.handle(n)); return 0
+    def raw(self, a, f): return U(f, self.r(a, struct.calcsize(f)))
     def fmt_at(self, a, f): return tuple(self.norm(v) if isinstance(v, int) and c_is_q(f, i) else v for i, v in enumerate(U(f, self.r(a, struct.calcsize(f)))))
     def f_vkCreateGraphicsPipelines(self, a, f):
         for k in range(a[2] & 255):
@@ -321,23 +325,30 @@ class Game(Emu):
         t, b, n, p = self.fmt_at(a[1] + 16, "<qIIQ"); p = self.r64(a[1] + 32); self.rt("endframe", a[0], t, b, [self.layer(self.r64(p + 8 * i)) for i in range(n)]); return self.rng(15, self.frame).choice((0,) * 12 + (-1,))
 
 
+HANDLED = set("xrCreateInstance xrDestroyInstance xrCreateSession xrDestroySession xrBeginSession xrEndSession xrPollEvent xrEndFrame xrNegotiateLoaderRuntimeInterface xrInitializeLoaderKHR xrGetInstanceProcAddr xrCreateSwapchain xrDestroySwapchain "
+              "xrSyncActions xrAttachSessionActionSets xrSuggestInteractionProfileBindings xrCreateAction xrCreateActionSet xrCreateActionSpace xrCreateReferenceSpace xrLocateSpace xrLocateSpaces xrLocateViews xrEnumerateSwapchainImages "
+              "xrAcquireSwapchainImage xrReleaseSwapchainImage xrWaitSwapchainImage xrEnumerateViewConfigurationViews xrGetActionStateBoolean xrGetActionStateFloat xrGetActionStateVector2f xrGetActionStatePose xrApplyHapticFeedback "
+              "xrEnumerateBoundSourcesForAction xrGetCurrentInteractionProfile xrRequestExitSession xrStringToPath xrPathToString xrWaitFrame xrBeginFrame xrDestroySpace".split())
+
+
 def c_is_q(f, i):
     import re
     k = [c for n, c in re.findall(r"(\d*)([a-zA-Z])", f) if c != "x" for _ in range(int(n or 1))]; return k[i] in "qQ"
 
 
-def play(path, seed, parts=None):
+def play(path, seed):
+    focus = seed % 6                                            # 1 windows of menu version 6, 2 warped field of view, 3 walls and leaving them, 4 every simple call, 5 controllers and pictures
     r = random.Random(seed); e = Game(path, seed); log = e.log; fl = lambda a=-1, b=1: f32(r.uniform(a, b)); now = lambda: e.clock // 10**6
     def x(name, *args, out=(), floats=()):
         res = e.call(name, *args, floats=floats); log.append((name, res, tuple(out and [e.r(a, n) for a, n in out]))); return res
     buf = lambda n: e.alloc(n, bytes(n)); small = buf(64); e.gles = r.random() < .6; e.steady = r.choice((1, 3, 6, 12)); e.mesh_ok = r.random() < .5
-    e.exts = [n for n in EXT if r.random() < .93]; e.menu_link = r.random() < .2; e.fails = r.choice((0, 0, 0, 0, 0, 0, 1, 2, 3))
+    e.exts = [n for n in EXT if r.random() < .93]; e.menu_link = r.random() < .2; e.exts = EXT if focus and r.random() < .8 else e.exts; e.fails = r.choice((0, 0, 0, 0, 0, 0, 1, 2, 3))
     for n in ("attach", "connect", "xrGetHandMeshFB", "xrPathToString", "xrCreateHandTrackerEXT", "xrLocateHandJointsEXT"):
-        if r.random() < .05: e.broken.add(n)
-    if r.random() < .7:
+        if r.random() < (.02 if focus else .05): e.broken.add(n)
+    if r.random() < .7 or focus == 3:
         e.env_vars.update(METULAS_GAME_XR="/games/a/libopenxr.so", METULAS_GAME_PKG="com.some.game"); e.files[r.choice(("/vendor/etc/openxr/1/active_runtime.json", "/odm/etc/openxr/1/active_runtime.aarch64.json"))] = b'{"runtime": {"library_path": "libruntime.so"}}'
-        if r.random() < .6:
-            pts = [(c * math.cos(i), s * math.sin(i)) for i in [k * 6.28 / 9 for k in range(r.choice((9, 9, 2)))] for c, s in [(r.uniform(.3, 2), r.uniform(.3, 2))]]
+        if r.random() < .6 or focus == 3:
+            pts = [(c * math.cos(i), s * math.sin(i)) for i in [k * 6.28 / 9 for k in range(r.choice((9, 9, 2)) if focus != 3 else 9)] for c, s in [(r.uniform(.3, 2), r.uniform(.3, 2))]]
             e.env_vars["METULAS_GAME_WALLS"] = " ".join("%g" % v for v in (r.choice((0, 0, 1)), fl(0, 4), 0, fl(0), fl(0), fl(0), *[c for p in pts for c in p]))
     if r.random() < .2: e.env_vars["METULAS_GAME_OPENS"] = str(now())
     e.props["ro.product.model"] = r.choice(("Quest 2", "Quest 3", "Quest 3S", "Quest Pro"))
@@ -376,6 +387,9 @@ def play(path, seed, parts=None):
         while e.queue: b = buf(4016); x("xrPollEvent", inst, b, out=[(b, 64)])
         b = buf(4016); x("xrPollEvent", inst, b, out=[(b, 64)])
     state(2); poll()
+    if focus == 4:
+        for n in sorted(e.exports):                             # calls that only go on to the runtime
+            if n.startswith("xr") and n not in HANDLED: b = [e.alloc(256, P("<IIQ", 7, 0, 0) + bytes(240)) for _ in range(4)]; x(n, inst if "Instance" in n or "System" in n else ses, *b)
     if r.random() < .93: x("xrAttachSessionActionSets", ses, e.alloc(32, P("<IIQIIQ", 60, 0, 0, 1, 0, e.alloc(8, P("<Q", aset)))))
     x("xrBeginSession", ses, e.alloc(24, P("<IIQI", 10, 0, 0, 2))); spaces = []
     ps = lambda: r.choice((P("<7f", 0, 0, 0, 1, 0, 0, 0), P("<7f", *e.quat(r, 1.0), fl(), fl(), fl()), bytes(28)))
@@ -393,17 +407,18 @@ def play(path, seed, parts=None):
         v = (e.nonce or 0) ^ ANS
         for k in (0xFF51AFD7ED558CCD, 0xC4CEB9FE1A85EC53): v = (v ^ v >> 33) * k & M
         return msg(9, P("<Q", (v ^ v >> 33) ^ (not good)))
-    rgba = lambda n: r.randbytes(min(n, 4096)) * (n // 4096) + r.randbytes(n % 4096 if n >= 4096 else 0)
+    rgba = lambda n: r.randbytes(4096) * (n // 4096) + r.randbytes(n % 4096)
     TEX = {1: (1440, 420), 2: (1920, 1280), 3: (1280, 624), 4: (1920, 1280), 5: (1920, 1280), 6: (960, 176)}
-    style, wide, mode = r.randrange(7), r.randrange(2), r.choice((0, 0, 0, 1, 2)); shown = [r.choice((0, 1, 1)) for _ in range(6)]; counter = 0; calm = r.random() < .6
+    style, wide, mode = 6 if focus == 1 else r.randrange(7), r.randrange(2), r.choice((0, 0, 0, 1, 2)); shown = [r.choice((0, 1, 1)) for _ in range(6)]; counter = 0; calm = r.random() < .6
     extra = [1.0, 1.0, 1.0, 0, 72.0, 0, 0.0, 1.0]
     def menu(open_):
         nonlocal style, wide, counter, mode
-        if r.random() < .03: style = r.randrange(7)
+        if r.random() < .03 and focus != 1: style = r.randrange(7)
         if r.random() < .03: wide ^= 1
         if r.random() < .1: shown[r.randrange(6)] = r.choice((0, 1, .5))
         if r.random() < .05: counter += 1
         if r.random() < (.02 if calm else .15): extra[:] = [fl(.1, 3), r.choice((1, fl(.5, 1.5))), r.choice((1, fl(.2, 2.2))), r.getrandbits(1) | r.randrange(6) << 1 | r.randrange(2) << 4 | r.randrange(256) << 8, r.choice((72, 90, 120)), 0, fl(-.5, .7), r.choice((1, fl(.25, 1)))]
+        if focus == 2 and counter % 7 == 0: extra[1:4] = [fl(.5, 1.5), r.choice((1, fl(.2, 2.2))), r.choice((1, 2, 2, 2)) << 14 | r.randrange(64) << 8 | r.getrandbits(1)]; counter += 1
         rect = [v for p in range(7) for _ in range(4) for c, s in [(fl(0, 1200), fl(0, 900))] for v in r.choice(((0, 0, 0, 0), (c, s, c + fl(0, 800), s + fl(0, 600))))]
         d = P("<BB6f6ffBB", open_, 0, *shown, 1536, 1056, 1536, 1056, r.choice((1536, 1500)), 1056, fl(0, 1), style << 1 | wide, mode | (r.random() < .05) << 2) + P("<112f", *rect) + bytes(0x238 - 0x1F8) + P("<3fIfIff", *extra[:5], counter, *extra[6:])
         return msg(10, d[:r.choice((len(d),) * 9 + (0x38, 0x1F8, 0x23C, 0x244))])
@@ -423,20 +438,19 @@ def play(path, seed, parts=None):
         return msg(0x1E, d)
     if r.random() < .8: e.inbox += msg(15, b"V4H2" + P("<I", 1) + b"".join(P("<7f", *[fl(-.05, .05) for _ in range(3)], *e.quat(r, 1.0)) for _ in range(2 * 24 * 26)))
     if r.random() < .7:
-        nv, ni = 30, 60; m = P("<I", 0) + r.randbytes(0)
         m = MODEL(r, fl); e.inbox += msg(13, P("<BI", r.randrange(8), len(m)) + m + P("<HH", 8, 8) + rgba(256) + rgba(256))
-    e.inbox += answer(r.random() < .95); e.step(); state(5); poll(); opened = r.random() < .9; total = r.randrange(14, 40)
+    e.inbox += answer(r.random() < .95) + (msg(0x20, P("<qii", 7, 2048, 1024)) + windows() if focus == 1 else b""); e.step(); state(5); poll(); opened = r.random() < .9 or focus == 1; total = r.randrange(14, 40)
     for frame in range(total):
-        e.frame = frame; dt = r.choice((11, 11, 11, 14, 40, 300 if r.random() < .3 else 11)) * 10**6 + (r.random() < .04) * 4 * 10**9; e.clock += dt; e.now += dt
-        if r.random() < .05: opened = not opened
+        e.frame = frame; e.head = (4.0, 1.6, 0.0) if focus == 3 and frame // 6 % 3 == 1 else (0.0, 1.6, 0.0); dt = r.choice((11, 11, 11, 14, 40, 300 if r.random() < .3 else 11)) * 10**6 + (r.random() < .04) * 4 * 10**9 + (frame == 3 and (focus > 0 or seed % 4 == 0)) * 15 * 10**9; e.clock += dt; e.now += dt
+        if r.random() < (.02 if focus in (1, 5) else .05): opened = not opened
         if r.random() < .8: e.inbox += menu(opened)
         if r.random() < .15: e.inbox += picture(r.choice((1, 3, 6, 6, 1, r.randrange(1, 7)) if frame < 30 else (1, 6)))
         k = r.random()
         if k < .05: e.inbox += msg(14, P("<If", r.choice((1, 2, 4 | r.randrange(1, 7) << 8, 7)), fl(0, 1)))
         elif k < .08: e.inbox += msg(17, b"")
         elif k < .1: e.inbox += msg(22, b"intent:#Intent;end")
-        elif k < .22: e.inbox += windows()
-        elif k < .28: e.inbox += msg(0x1F, P("<14f", r.randrange(1, 6), r.randrange(2, 4), fl(), fl(1, 2), fl(-2, 0), 1, 0, 0, 0, fl(.2, 1), fl(1, 4), r.randrange(2), fl(0, 1.2), fl(0, 3)))
+        elif k < (.4 if focus == 1 else .22): e.inbox += windows()
+        elif k < (.6 if focus == 1 else .28): e.inbox += msg(0x1F, P("<14f", r.randrange(1, 6), r.randrange(2, 4), fl(), fl(1, 2), fl(-2, 0), 1, 0, 0, 0, fl(.2, 1), fl(1, 4), r.randrange(2), fl(0, 1.2), fl(0, 3)))
         elif k < .33: e.inbox += msg(0x20, P("<qii", 77 + frame, 2048, 1024))
         elif k < .38: e.inbox += msg(0x21, P("<qiii4f", 88 + frame, 1280, 720, r.choice((2, 2, 0, 4)), 100, 100, 900, 600))
         elif k < .42: w, hh = r.choice((40, 64)), r.choice((33, 50)); e.inbox += msg(0x22, P("<Iii", r.randrange(2), w, hh) + rgba(w * hh * 4))
@@ -484,14 +498,17 @@ def play(path, seed, parts=None):
         if r.random() < .5: x("xrRequestExitSession", ses)
         if r.random() < .6: x("xrDestroySession", ses); e.step()
         if r.random() < .6: x("xrDestroyInstance", inst); e.step()
-    log.append(("globals", e.r(LIB + 0x8F4A0, 0) or None)); return e
+    return e
 
 
-def MODEL(r, fl): return r.randbytes(64)
+def MODEL(r, fl):
+    part = lambda: (lambda n, m: P("<II", n, m) + b"".join(P("<9f", *[fl(-.1, .1) for _ in range(3)], *[fl() for _ in range(3)], fl(0, 1), fl(0, 1), r.randrange(7)) for _ in range(n)) + P(f"<{m}H", *[r.randrange(n) for _ in range(m)]))(r.randrange(3, 30), 3 * r.randrange(1, 20))
+    m = b"V40E" + part() + part() + P("<42f", *[fl(-.1, .1) for _ in range(42)]); return m if r.random() < .9 else m[:r.randrange(len(m))]
 
 
 START, SIZE = 0x18F4A0, 0x17180
-SKIP = [(0x18F778, 0x18F7E0), (0x1A4488, 0x1A448C), (0x1A4498, 0x1A44B8)]                                 # C++ runtime, guards of local statics
+SKIP = [(0x18F778, 0x18F7E0), (0x1A4488, 0x1A448C), (0x1A4498, 0x1A44B8), (0x1A5608, 0x1A5AD0)] + [(0x1A4FB8, 0x1A4FC0), (0x1A5028, 0x1A5030), (0x1A5098, 0x1A50A0), (0x1A5108, 0x1A5110)]
+# C++ runtime, guards of local statics, the picture cache of the capture thread (a local static elsewhere in the build), padding of the wall layers
 def near(a, b): return a == b or (math.isfinite(a) and math.isfinite(b) and abs(a - b) <= 3e-4 * max(1.0, abs(a), abs(b)))
 SOFT = [0]
 def same(a, b):
@@ -508,8 +525,9 @@ def same(a, b):
     if isinstance(a, bytes):
         if len(a) != len(b): return False
         SOFT[0] += 1
+        if len(a) < 64 and all(any(near(U("<f", a[o:o + 4])[0], U("<f", b[o:o + 4])[0]) for o in range(max(0, i - 3), min(i, len(a) - 4) + 1)) for i in range(len(a)) if a[i] != b[i]): return True    # packed messages
         if len(a) % 4 == 0 and len(a) < 1 << 17 and all(c == d or near(c, d) for c, d in zip(U(f"<{len(a) // 4}f", a), U(f"<{len(b) // 4}f", b))): return True
-        d = [(c, k) for c, k in zip(a, b) if c != k]; return len(a) > 5000 and len(d) < len(a) * .01 and all(abs(c - k) < 3 for c, k in d)         # painted pictures: rounding of single pixels
+        d = [(c, k) for c, k in zip(a, b) if c != k]; return len(a) > 5000 and (len(d) < len(a) * .005 or len(d) < len(a) * .01 and all(abs(c - k) < 3 for c, k in d))    # painted pictures: the panels are noise, so a rounded position changes single pixels
     return False
 def globals_differ(p, q, shift):
     a, b = p.r(LIB + START - 0x100000, SIZE), q.r(shift, SIZE); out = []
@@ -528,12 +546,13 @@ def globals_differ(p, q, shift):
 if __name__ == "__main__":
     a, b = sys.argv[1:3]; first, count = int(sys.argv[3]) if len(sys.argv) > 3 else 0, int(sys.argv[4]) if len(sys.argv) > 4 else 20
     import re, traceback
-    NAMES = sorted(set(m.decode() for m in re.findall(rb"(?<=\0)xr[A-Z][A-Za-z0-9]+(?=\0)", open(a, "rb").read())) | {"xrNope"}); bad = events = 0; seen = {}
+    NAMES = sorted(set(m.decode() for m in re.findall(rb"(?<=\0)xr[A-Z][A-Za-z0-9]+(?=\0)", open(a, "rb").read())) | {"xrNope"}); bad = events = 0; seen = {}; blocks = set()
     start = None
     for seed in range(first, first + count):
         out, games = [], []
         for p in (a, b):
             g = None
+            Game.seen = blocks if p == a and "-c" in sys.argv else None
             try: g = play(p, seed); out.append(g.log)
             except Exception as x:
                 tb = traceback.extract_tb(x.__traceback__); out.append([("STOP", str(x), [t.lineno for t in tb][:4])])
@@ -551,4 +570,5 @@ if __name__ == "__main__":
             d = globals_differ(*games, start)
             if d: bad += 1; print("seed", seed, "globals:", len(d), d[:8])
     print(f"{count} games, {events} events, {bad} different, {SOFT[0]} equal only within rounding")
+    if "-c" in sys.argv: open(sys.argv[sys.argv.index("-c") + 1], "w").write("\n".join(f"{v - LIB + 0x100000:08x}" for v in sorted(blocks)))    # blocks of the original that ran
     if "-v" in sys.argv: print(sorted(seen.items(), key=lambda k: str(k[0])))

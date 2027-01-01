@@ -144,6 +144,7 @@ void stagePointer(float alpha, const Mat4& vp, Vec3 eye) {
     const Vec3 side = unit(cross(dir, eye - p.start), 1e-6f, {0, 1.0f, 0});
     float reach = mode == 6 ? (p.hit ? 2.2f : 0.72f) : mode == 5 ? (p.hit ? 1.8f : 0.6f) : (p.hit ? 0.36f : 0.28f);
     if (p.hit && distance <= reach) reach = distance;
+    reach = fmaxf(reach, 0.03f);
     const float farAlpha = p.hit && blue ? 0.52f : 0.0f;
     const float nearAlpha = mode == 6 ? 0.78f : 0.62f;
     const float nearHalf = mode == 6 ? 0.00055f : mode == 5 ? 0.00072f : 0.00095f;
@@ -170,7 +171,7 @@ void stagePointer(float alpha, const Mat4& vp, Vec3 eye) {
         const Vec3 right = unit({n.z, 0, -n.x}, 1e-6f, {0, 1.0f, 0}), up = cross(n, right);
         const float pull = fmaxf(fminf((p.trigger - 0.03f) / 0.55f, 1.0f), 0.0f);
         const float base = ring ? 0.0076f : mode == 6 ? 0.0036f : mode == 5 ? 0.0046f : 0.0034f;
-        const float radius = (pull * (ring ? -0.1f : -0.17f) + 1.0f) * base * fminf(length(p.cursor - eye), 4.5f);
+        const float radius = (pull * (ring ? -0.1f : -0.17f) + 1.0f) * base * clampf(length(p.cursor - eye), 0.55f, 4.5f);
         const Vec3 centre = p.cursor + n * 0.006f;
         const float cr = ring ? pull : mode == 6 ? 0.36f : 1.0f;                        // the ring shader reads `pull` here
         const float cg = mode == 6 ? 0.84f : 1.0f;

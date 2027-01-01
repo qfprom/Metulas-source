@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OLD, NEW = "com.stormwiwormpi.metulas", "com.claude.metaulas"
 CLASSES = ("MainActivity HostActivity HostStart WindowLink WindowServer PartyService ReturnService CaptureService OverlayActivity "
            "RestartActivity NotifListener AppCloserService ApkProvider BootReceiver PhoneVr vr").split()
-OWN = ("libv40shell.so", "libmetulas_xr.so")      # libraries that are built from the source in native/
+OWN = ("libv40shell.so", "libmetulas_xr.so", "libmetulas_menu.so")      # libraries that are built from the source in native/
 M, G = (1 << 64) - 1, 0x9E3779B97F4A7C15
 TABLE_KEY, FILE_KEY = 0x51A7F3C9D2E8B401, (-0x5AB00AC5A0E2C90F) & M
 u = np.uint64

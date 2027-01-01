@@ -88,7 +88,7 @@ static void* fn_0014ea28_watchForBypass(void*) {
 }
 
 // Inlined in 0014dab8. METULAS_GAME_WALLS is a list of numbers: stationary (> 0.5 = a circle around the user),
-// sensitivity (at most 3), height of the floor, colour r g b, then x and z of every corner of the drawn boundary.
+// sensitivity (0.5 .. 3), height of the floor, colour r g b, then x and z of every corner of the drawn boundary.
 static void readWalls(const char* text) {
     std::vector<float> v;
     do {
@@ -103,7 +103,7 @@ static void readWalls(const char* text) {
     g_001a4e88.enabled = true;
     if (v.size() >= 6) {
         g_001a4e88.stationary = v[0] > 0.5f;
-        g_001a4e88.sensitivity = fminf(v[1], 3.0f);
+        g_001a4e88.sensitivity = fmaxf(fminf(v[1], 3.0f), 0.5f);
         g_001a4e88.floorY = v[2];
         g_001a4e88.r = v[3];
         g_001a4e88.g = v[4];

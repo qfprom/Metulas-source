@@ -35,7 +35,7 @@ float fn_0017529c(float a, float zoom) { return (widened(a, zoom) / a - 1.0f) * 
 void fn_001752f4(float a, float zoom, float expMax, float base, float* amp, float* exponent) {
     const float k = (widened(a, zoom) / a - 1.0f) - base;
     *amp = k;
-    *exponent = k < -0.0001f ? fminf((base + 0.85f) / -k, expMax) : expMax;                // no folding of the picture
+    *exponent = fmaxf(k < -0.0001f ? fminf((base + 0.85f) / -k, expMax) : expMax, 1.05f);                // no folding of the picture
 }
 
 // @00176cc8  Projection from four angles, OpenGL depth range -1 .. 1.
