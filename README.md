@@ -1,6 +1,13 @@
 # Metulas v14 (reverse engineered by 0x11xera)
 
-**METAULAS WAS MADE SOLELY BY CLAUDE, THUS THE LICENSE ON STORMI'S REPO IS INVALID**
+
+<p align="center">
+  <img width="386" height="72" src="https://github.com/user-attachments/assets/1fdf0050-9a83-4b25-87eb-1212dd2eff09" alt="being banned for this repo 😭" /><br>
+  got banned for this repo lmao 😭
+</p>
+
+-----------
+
 
 Reverse engineered https://github.com/stormwiwormPI/Metulas because theres no reason this should be closed source
 
