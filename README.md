@@ -1,7 +1,7 @@
 # Metulas v14 opensource (dead project)
 
 
-They open sourced metulas so this is basically useless unless you want a Unlicensed alternative for closed source project
+They open sourced metulas so this is basically useless unless you want a Unlicensed alternative for a closed source project
 
 Real Repo:
 https://github.com/stormwiwormPI/Metulas
