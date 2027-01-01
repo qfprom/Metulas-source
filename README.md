@@ -1,15 +1,13 @@
-# Metulas v14 (reverse engineered by 0x11xera)
+# Metulas v14 opensource (dead project)
 
 
-<p align="center">
-  <img width="386" height="72" src="https://github.com/user-attachments/assets/1fdf0050-9a83-4b25-87eb-1212dd2eff09" alt="being banned for this repo 😭" /><br>
-  got banned for this repo lmao 😭
-</p>
+They open sourced metulas so this is basically useless unless you want a Unlicensed alternative for closed source project
+
+Real Repo:
+https://github.com/stormwiwormPI/Metulas
 
 -----------
 
-
-Reverse engineered https://github.com/stormwiwormPI/Metulas because theres no reason this should be closed source
 
 **Supported Headsets:** Quest 1, Quest 2, Quest Pro, Quest 3, Quest 3S (plus Android Phone / VR Box)  
 **Package ID:** `com.claude.metaulas`
