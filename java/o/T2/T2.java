@@ -257,6 +257,9 @@ public final class T2 implements Runnable {
                 shell2.P6("high_contrast", off2);
                 return;
             }
+            case 30: // not in the original: no boundary
+                this.b.P6("no_boundary", !this.c);
+                return;
             default: { // 29
                 boolean off = !this.c;
                 J4 shell = this.b;

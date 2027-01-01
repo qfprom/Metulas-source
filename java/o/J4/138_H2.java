@@ -120,6 +120,10 @@ public final void H2(Canvas canvas, float width, float height) {
                 M5(canvas, "v17gd:meta", guardianRight, boundaryY, "Open", new C3(this, 25));
                 rowY = y6(canvas, resetY, 360.0f, guardianRight, "Reset View", "Recenter your view and Oculus Home menu", 260.0f);
                 M5(canvas, "v17gd:rec", guardianRight, resetY, "Reset", new c3(this, 25));
+                boolean noBoundary = a1.getBoolean("no_boundary", false); // not in the original
+                float noBoundaryY = rowY;
+                rowY = y6(canvas, noBoundaryY, 360.0f, guardianRight, "No Boundary", "Nothing warns you about walls. The headset\u2019s own boundary is off in Metulas too", 140.0f);
+                Y7(canvas, "v17gd:none", guardianRight, noBoundaryY, noBoundary, new T2(30, this, noBoundary));
                 break;
             case 3:
                 rowY = d7(canvas, "storage", 360.0f, contentRight - 12.0f, rowY);

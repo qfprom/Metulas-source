@@ -95,7 +95,7 @@ public final class B0 implements Runnable {
                             os1.A(flag);
                         } else {
                             os1.n = true;
-                            os1.a.a1.edit().putBoolean("guard_on", true).putFloat("guard_floor", floats[4]).apply();
+                            os1.a.a1.edit().putBoolean("no_boundary", false).putBoolean("guard_on", true).putFloat("guard_floor", floats[4]).apply();
                         }
                         break;
                     }

@@ -122,12 +122,31 @@ public final class s1 {
         if (PhoneVr.b(context)) {
             return null;
         }
+        if (s1.removed(context)) { // not in the original
+            return null;
+        }
         SharedPreferences prefs = context.getSharedPreferences("v40shell", 0);
         String circle = prefs.getBoolean("guard_circle", true) ? "1 " : "0 ";
         float guardSens = prefs.getFloat("guard_sens", 1.0f);
         float guardFloor = prefs.getFloat("guard_floor", 0.0f);
         String rgb = prefs.getString("guard_rgb", "0.11 0.45 1.0");
         return circle + guardSens + " " + guardFloor + " " + rgb + " " + prefs.getString("guard_pts", "");
+    }
+
+    // Not in the original: true when the user switched the boundary of Metulas off (pref no_boundary).
+    public static boolean removed(Context context) {
+        return context.getSharedPreferences("v40shell", 0).getBoolean("no_boundary", false);
+    }
+
+    // Not in the original: switches the boundary off or on again. The drawn boundary stays saved. Running games keep theirs until they start again.
+    public final void setRemoved(boolean off) {
+        J4 menu = this.a;
+        menu.a1.edit().putBoolean("no_boundary", off).commit();
+        if (!this.b()) {
+            this.q();
+        }
+        menu.d6();
+        menu.h6();
     }
 
     // Saves the finished boundary; points are rounded to 1 mm. p1 is true for stationary. Suggested name: save.
@@ -148,11 +167,15 @@ public final class s1 {
         this.n = true;
         this.k = false;
         s1.z = true;
-        this.a.a1.edit().putBoolean("guard_on", true).putBoolean("guard_circle", stationary).putFloat("guard_floor", this.b[4]).putString("guard_pts", sb.toString()).apply();
+        this.a.a1.edit().putBoolean("no_boundary", false).putBoolean("guard_on", true).putBoolean("guard_circle", stationary).putFloat("guard_floor", this.b[4]).putString("guard_pts", sb.toString()).apply();
     }
 
     // Starts the setup at the first step of the theme: v1 step 1 or 3, others 2 or 4. Suggested name: start.
     public final void B(Runnable onDone) {
+        if (onDone != null && s1.removed(this.a.X0)) { // not in the original: the setup film goes on without drawing a boundary
+            onDone.run();
+            return;
+        }
         this.s = onDone;
         boolean fromFirstSetup = onDone != null;
         this.r = fromFirstSetup;
@@ -715,7 +738,7 @@ public final class s1 {
 
     // Saved floor height, or 0 when the boundary is off. Suggested name: floorHeight.
     public final float l() {
-        if (!this.n) {
+        if (!this.n && !s1.removed(this.a.X0)) { // without the boundary the saved floor still counts
             return 0.0f;
         }
         if (!this.a.s) {
@@ -753,7 +776,7 @@ public final class s1 {
         SharedPreferences prefs = menu.a1;
         boolean boundaryless = s1.i(menu.X0) && !this.a.s;
         this.o = boundaryless;
-        boolean enabled = prefs.getBoolean("guard_on", false) || this.o;
+        boolean enabled = (prefs.getBoolean("guard_on", false) || this.o) && !prefs.getBoolean("no_boundary", false); // no_boundary is not in the original
         this.n = enabled;
         this.m = prefs.getBoolean("guard_circle", true);
         MainActivity.nativeGuardDo(5, prefs.getFloat("guard_sens", 1.0f));

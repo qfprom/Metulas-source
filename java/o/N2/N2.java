@@ -140,6 +140,11 @@ public final class N2 implements Runnable {
                 shell.Y0.g("sv_select.ogg");
                 shell.R4(2);
                 return;
+            case 32: // not in the original: switch "No boundary" of the menu page
+                shell.i5.setRemoved(!shell.a1.getBoolean("no_boundary", false));
+                shell.Y0.g("sv_select.ogg");
+                shell.R4(2);
+                return;
             default: // start the setup of the chosen menu version d
                 if (setup.d < 0) {
                     return;

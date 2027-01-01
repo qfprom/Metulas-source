@@ -832,17 +832,14 @@ public final class P2 {
             float top2 = height - 104.0f;
             float bottom2 = top2 + 62.0f;
             this.B(canvas, "su:back2", new RectF(72.0f, top2, 242.0f, bottom2), this.a.a1.getBoolean("setup_again", false) ? "Cancel" : "Back", false, true, new N2(this, 18));
-            // Not in the original: switch "Skip setup", goes straight to the menu without the setup film.
-            RectF skipRect = new RectF(262.0f, top2, 472.0f, bottom2);
-            this.a.w0(canvas, 2, "su:skipsetup", skipRect, 31.0f, 0xff17191d, 0xff23262c, new N2(this, 31));
-            RectF skipBox = new RectF(skipRect.left + 22.0f, skipRect.centerY() - 13.0f, skipRect.left + 48.0f, skipRect.centerY() + 13.0f);
-            if (skipSetup) {
-                this.a.z6(canvas, skipBox.left, skipBox.top, skipBox.right, skipBox.bottom, 7.0f, 0xff62d394);
-                this.a.M1(canvas, "check_alt_filled_24", skipBox.centerX(), skipBox.centerY(), 17.0f, 0xff0b0c0e);
-            } else {
-                this.a.C5(canvas, skipBox, 7.0f, 0xff9aa0a8, 2.0f);
+            // Not in the original: "Skip setup" goes straight to the menu without the setup film, "No boundary" switches the boundary of Metulas off.
+            boolean noBoundary = j42.a1.getBoolean("no_boundary", false);
+            this.drawSwitch(canvas, "su:skipsetup", new RectF(262.0f, top2, 472.0f, bottom2), "Skip setup", skipSetup, new N2(this, 31));
+            this.drawSwitch(canvas, "su:nobound", new RectF(492.0f, top2, 722.0f, bottom2), "No boundary", noBoundary, new N2(this, 32));
+            if (noBoundary) {
+                this.a.f8(canvas, "Nothing warns you about walls. The", 742.0f, top2 + 26.0f, 18.0f, 0xffffb74d, this.p, Paint.Align.LEFT, 0.0f);
+                this.a.f8(canvas, "headset\u2019s own boundary is off in Metulas too.", 742.0f, top2 + 50.0f, 18.0f, 0xffffb74d, this.p, Paint.Align.LEFT, 0.0f);
             }
-            this.a.f8(canvas, "Skip setup", skipBox.right + 14.0f, skipRect.centerY() + 7.0f, 20.0f, 0xfff2f3f5, this.p, Paint.Align.LEFT, 0.0f);
             int n7 = this.d;
             if (n7 >= 0) {
                 this.a.f8(canvas, (String) J4.M9[n7].b, right - 290.0f, top2 + 39.0f, 19.0f, 0xff9aa0a8, this.p, Paint.Align.RIGHT, 0.42f * width);
@@ -858,6 +855,19 @@ public final class P2 {
             return;
         }
         j48.h1(canvas, width, height);
+    }
+
+    // Not in the original: a button with a tick box for a setting.
+    private void drawSwitch(Canvas canvas, String hitId, RectF rect, String text, boolean on, Runnable click) {
+        this.a.w0(canvas, 2, hitId, rect, 31.0f, 0xff17191d, 0xff23262c, click);
+        RectF box = new RectF(rect.left + 22.0f, rect.centerY() - 13.0f, rect.left + 48.0f, rect.centerY() + 13.0f);
+        if (on) {
+            this.a.z6(canvas, box.left, box.top, box.right, box.bottom, 7.0f, 0xff62d394);
+            this.a.M1(canvas, "check_alt_filled_24", box.centerX(), box.centerY(), 17.0f, 0xff0b0c0e);
+        } else {
+            this.a.C5(canvas, box, 7.0f, 0xff9aa0a8, 2.0f);
+        }
+        this.a.f8(canvas, text, box.right + 14.0f, rect.centerY() + 7.0f, 20.0f, 0xfff2f3f5, this.p, Paint.Align.LEFT, 0.0f);
     }
 
     // Not in the original: credit popup over the Metulas setup, shown until OK is pressed once. Same look as the login form (J4.h1).

@@ -24,8 +24,9 @@ package name changed; they are being reverse engineered now.
 | Package name | `com.stormwiwormpi.metulas` | `com.claude.metaulas` (Java class names are unchanged) |
 | Signing check | Closes itself if the APK is not signed with the original key | Left out, why was this even here in the 1st place |
 | Credit popup | No | "RE by 0x11xera + claude" in the setup window, once, until you press OK |
-| Choosing the OS version again | In the settings | Also by pressing in both joysticks for 20 seconds in the home menu. Both controllers vibrate meanwhile (if haptics are on) |
+| Choosing the OS version again | In the settings | Also by pressing in both joysticks for 7 seconds in the home menu. Both controllers vibrate meanwhile (if haptics are on) |
 | Setup film of the chosen OS | Always plays | Can be turned off with the "Skip setup" switch in the version picker (off by default) |
+| Boundary drawn by Metulas | Always on | Can be turned off with "No boundary" in the version picker or the boundary settings (off by default). Metulas also disables the headset's own boundary, so nothing warns you about walls then |
 
 Everything else is meant to work the same way.
 

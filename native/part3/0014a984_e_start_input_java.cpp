@@ -111,7 +111,7 @@ static void readBattery() {
 
 static void javaVoid(jmethodID m) { fn_00145a18_callVoid(g_001bc018, g_001bc020, m); fn_0014456c_clearException(); }
 
-// Not in the original: both sticks pressed in for 20 seconds open the choice of the OS version again (padButton 100).
+// Not in the original: both sticks pressed in for 7 seconds open the choice of the OS version again (padButton 100).
 // Both controllers vibrate meanwhile, slowly getting stronger. Must be released before it can start again.
 static void versionHold(Controller& left, Controller& right) {
     static double start = -1.0, pulse = 0.0;                                 // seconds, clock g_001c0c58
@@ -121,9 +121,9 @@ static void versionHold(Controller& left, Controller& right) {
     if (done) return;
     if (start < 0.0 || now < start) start = pulse = now;                     // the clock starts again with a new home
     const float held = (float)(now - start), haptics = clamp01(FR[F_HAPTICS]);
-    done = held >= 20.0f;
+    done = held >= 7.0f;
     if (haptics > 0.01f && (done || now >= pulse)) {
-        const float strength = done ? 1.0f : 0.15f + 0.55f * held / 20.0f;
+        const float strength = done ? 1.0f : 0.15f + 0.55f * held / 7.0f;
         for (int h = 0; h < 2; h++) fn_00168e28(haptics * strength, h, done ? 400000000 : 60000000);
         pulse = now + 0.15;
     }

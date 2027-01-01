@@ -180,7 +180,8 @@ static {
             "A|Headset Boundary|Open the setup of the headset\u2019s own boundary|Open|guardian_meta",
             "T|Passthrough|See your room through the headset cameras|$pt|0",
             "T|Greyscale Passthrough|Use classic black-and-white Quest 2 passthrough|pt_grey|0",
-            "T|Boundaryless Mixed Reality|Automatically suppress boundary warnings in supported passthrough & MR experiences (v57)|boundaryless_mr|1"
+            "T|Boundaryless Mixed Reality|Automatically suppress boundary warnings in supported passthrough & MR experiences (v57)|boundaryless_mr|1",
+            "T|No Boundary|Nothing warns you about walls. The headset\u2019s own boundary is off in Metulas too. Games use it from their next start.|no_boundary|0" // not in the original
         })
         },
             {

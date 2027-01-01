@@ -56,7 +56,7 @@ public final class t1 implements Runnable {
             }
             default: {
                 J4 shell2 = this.b.a;
-                if (this.c == 100) { // not in the original: both sticks held for 20 s, choose the OS version again
+                if (this.c == 100) { // not in the original: both sticks held for 7 s, choose the OS version again
                     if (shell2.i4 == null && shell2.g5.b != 1) {
                         shell2.c1("redo_setup");
                     }

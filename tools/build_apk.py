@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OLD, NEW = "com.stormwiwormpi.metulas", "com.claude.metaulas"
 CLASSES = ("MainActivity HostActivity HostStart WindowLink WindowServer PartyService ReturnService CaptureService OverlayActivity "
            "RestartActivity NotifListener AppCloserService ApkProvider BootReceiver PhoneVr vr").split()
+OWN = ("libv40shell.so", "libmetulas_xr.so")      # libraries that are built from the source in native/
 M, G = (1 << 64) - 1, 0x9E3779B97F4A7C15
 TABLE_KEY, FILE_KEY = 0x51A7F3C9D2E8B401, (-0x5AB00AC5A0E2C90F) & M
 u = np.uint64
@@ -183,7 +184,10 @@ def main():
                     if i.filename.startswith("res/"): z.writestr(i.filename, s.read(i), i.compress_type)
             for p in sorted((out / "dex").glob("*.dex")): z.write(p, p.name)
             for p in sorted((a.original / "lib/arm64-v8a").glob("*.so")):
-                z.writestr("lib/arm64-v8a/" + p.name, a.native.read_bytes() if p.name == "libv40shell.so" else library(p.read_bytes(), p.name), zipfile.ZIP_DEFLATED)
+                own = a.native.parent / p.name      # built from source; the others are the original files with the new package name
+                data = own.read_bytes() if p.name in OWN else library(p.read_bytes(), p.name)
+                if p.name in OWN: assert rename(data.decode("latin1")) == data.decode("latin1"), f"old package name in {p.name}"
+                z.writestr("lib/arm64-v8a/" + p.name, data, zipfile.ZIP_DEFLATED)
             z.write(out / "games32.apk", "assets/games32.apk", zipfile.ZIP_STORED)
             z.write(out / "m.pak", "assets/m.pak", zipfile.ZIP_STORED)
         sign(out / "unsigned.tmp", out / "Metaulas-1to1.apk"); (out / "unsigned.tmp").unlink()
