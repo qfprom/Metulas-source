@@ -1,0 +1,15 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Created-By: 25.0.5 (Eclipse Adoptium)
+Tool: Bnd-7.0.0.202310060912
+Bnd-LastModified: 1798811557897
+Import-Package: ghidra.app.decompiler,ghidra.app.script,ghidra.program.m
+ odel.address,ghidra.program.model.listing,ghidra.util.task,java.io,java
+ .lang,java.lang.invoke,java.nio.charset,java.util,ghidra.app.plugin.cor
+ e.osgi
+Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version>=25))"
+Bundle-SymbolicName: 17acf2db
+Bundle-Version: 1.0
+Bundle-Name: 17acf2db
+Bundle-Activator: GeneratedActivator
+

@@ -1,0 +1,185 @@
+2027-01-01 08:50:25 INFO  (LoggingInitialization) Using log config file: jar:file:/C:/Users/liqui/Desktop/Reverse%20Engineering/ghidra_12.2_INTERNAL/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2027-01-01 08:50:25 INFO  (LoggingInitialization) Using log file: C:\Users\liqui\Documents\GitHub\OldHome-1to1\decomp\.ghidra\set\ghidra\ghidra_12.2_PUBLIC\application.log  
+2027-01-01 08:50:25 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2027-01-01 08:50:25 INFO  (Preferences) Loading user preferences: C:\Users\liqui\Documents\GitHub\OldHome-1to1\decomp\.ghidra\set\ghidra\ghidra_12.2_PUBLIC\preferences  
+2027-01-01 08:50:25 INFO  (ClassSearcher) Searching for classes...  
+2027-01-01 08:50:26 INFO  (ClassSearcher) Class search complete (774 ms)  
+2027-01-01 08:50:26 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2027-01-01 08:50:26 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2027-01-01 08:50:26 INFO  (SecureRandomFactory) Random Number Generator initialization complete: SHA1PRNG  
+2027-01-01 08:50:26 INFO  (DefaultTrustManagerFactory) Loaded 54 trusted CA certificates from the OS trust store.  
+2027-01-01 08:50:26 INFO  (DefaultTrustManagerFactory) Loaded 118 trusted CA certificates from the Java default trust store.  
+2027-01-01 08:50:26 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: C:\Users\liqui\Documents\GitHub\OldHome-1to1\decomp\.ghidra\cache\ghidra\fscache2  
+2027-01-01 08:50:26 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2027-01-01 08:50:26 INFO  (AnalyzeHeadless) Headless startup complete (1864 ms)  
+2027-01-01 08:50:26 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2027-01-01 08:50:26 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Debug\Debugger\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\Swift\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\liqui\Documents\GitHub\OldHome-1to1\decomp\.ghidra\scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\VersionTracking\ghidra_scripts  
+2027-01-01 08:50:27 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2027-01-01 08:50:27 ERROR (HeadlessAnalyzer) Abort due to Headless analyzer error: Path element starting with '.' is not permitted java.lang.IllegalArgumentException: Path element starting with '.' is not permitted
+	at ghidra.util.NamingUtilities.checkName(NamingUtilities.java:108)
+	at ghidra.framework.protocol.ghidra.GhidraURL.checkValidProjectPath(GhidraURL.java:440)
+	at ghidra.framework.protocol.ghidra.GhidraURL.checkLocalAbsolutePath(GhidraURL.java:421)
+	at ghidra.framework.model.ProjectLocator.<init>(ProjectLocator.java:75)
+	at ghidra.framework.model.ProjectLocator.<init>(ProjectLocator.java:60)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processLocal(HeadlessAnalyzer.java:432)
+	at ghidra.app.util.headless.AnalyzeHeadless.launch(AnalyzeHeadless.java:211)
+	at ghidra.GhidraLauncher.launch(GhidraLauncher.java:78)
+	at ghidra.Ghidra.main(Ghidra.java:41)
+ 
+2027-01-01 08:51:04 INFO  (LoggingInitialization) Using log config file: jar:file:/C:/Users/liqui/Desktop/Reverse%20Engineering/ghidra_12.2_INTERNAL/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2027-01-01 08:51:04 INFO  (LoggingInitialization) Using log file: C:\Users\liqui\Documents\GitHub\OldHome-1to1\decomp\ghidra\set\ghidra\ghidra_12.2_PUBLIC\application.log  
+2027-01-01 08:51:05 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2027-01-01 08:51:05 INFO  (Preferences) Loading user preferences: C:\Users\liqui\Documents\GitHub\OldHome-1to1\decomp\ghidra\set\ghidra\ghidra_12.2_PUBLIC\preferences  
+2027-01-01 08:51:05 INFO  (ClassSearcher) Searching for classes...  
+2027-01-01 08:51:05 INFO  (ClassSearcher) Class search complete (683 ms)  
+2027-01-01 08:51:05 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2027-01-01 08:51:05 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2027-01-01 08:51:05 INFO  (SecureRandomFactory) Random Number Generator initialization complete: SHA1PRNG  
+2027-01-01 08:51:06 INFO  (DefaultTrustManagerFactory) Loaded 54 trusted CA certificates from the OS trust store.  
+2027-01-01 08:51:06 INFO  (DefaultTrustManagerFactory) Loaded 118 trusted CA certificates from the Java default trust store.  
+2027-01-01 08:51:06 INFO  (AnalyzeHeadless) Headless startup complete (1904 ms)  
+2027-01-01 08:51:06 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2027-01-01 08:51:06 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Debug\Debugger\ghidra_scripts
+    C:\Users\liqui\Documents\GitHub\OldHome-1to1\decomp\ghidra\scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\Swift\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\VersionTracking\ghidra_scripts  
+2027-01-01 08:51:06 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2027-01-01 08:51:06 INFO  (HeadlessAnalyzer) Creating project: C:\Users\liqui\Documents\GitHub\OldHome-1to1\decomp\ghidra\proj\so  
+2027-01-01 08:51:06 DEBUG (DefaultProjectManager) No tools found; Installing default tools  
+2027-01-01 08:51:06 DEBUG (DefaultProjectManager) 	no recent project directories found  
+2027-01-01 08:51:06 INFO  (DefaultProject) Creating project: C:\Users\liqui\Documents\GitHub\OldHome-1to1\decomp\ghidra\proj\so  
+2027-01-01 08:51:06 INFO  (HeadlessAnalyzer) REPORT: Processing input files:   
+2027-01-01 08:51:06 INFO  (HeadlessAnalyzer)      project: C:\Users\liqui\Documents\GitHub\OldHome-1to1\decomp\ghidra\proj\so  
+2027-01-01 08:51:06 INFO  (HeadlessAnalyzer) IMPORTING: file:///C:/Users/liqui/AppData/Local/Temp/claude/s/964524393677/scratchpad/metulas/lib/arm64-v8a/libv40shell.so  
+2027-01-01 08:51:09 DEBUG (SleighLanguage) Took 523ms (172ms inside lock) to initialize language C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Processors\AARCH64\data\languages\AARCH64.slaspec -> C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Processors\AARCH64\data\languages\AARCH64.sla  
+2027-01-01 08:51:09 INFO  (ProgramLoader) Using Loader: Executable and Linking Format (ELF)  
+2027-01-01 08:51:09 INFO  (ProgramLoader) Using Language/Compiler: AARCH64:LE:64:v8A:default  
+2027-01-01 08:51:09 INFO  (ProgramLoader) Using Library Search Path: [., C:\Windows\SysWOW64, C:\Program Files\Eclipse Adoptium\jdk-25.0.5.8-hotspot\bin, C:\Windows\Sun\Java\bin, C:\Windows\system32, C:\Windows, C:\Users\liqui\bin, C:\Program Files\Git\ucrt64\bin, C:\Program Files\Git\usr\local\bin, C:\Program Files\Git\usr\bin, C:\Program Files\Eclipse Adoptium\jdk-21.0.13.9-hotspot\bin, C:\Program Files\Eclipse Adoptium\jdk-8.0.504.1-hotspot\bin, C:\Windows\System32\Wbem, C:\Windows\System32\WindowsPowerShell\v1.0, C:\Windows\System32\OpenSSH, C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common, C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR, C:\Program Files\dotnet, C:\Program Files\nodejs, C:\Program Files\Docker\Docker\resources\bin, C:\Program Files\Git\cmd, C:\Program Files\WSL, C:\Program Files (x86)\Bitvise SSH Client, C:\Users\liqui\.pi\agent\bin, C:\Users\liqui\.cargo\bin, C:\Users\liqui\AppData\Local\Programs\Python\Python312\Scripts, C:\Users\liqui\AppData\Local\Programs\Python\Python312, C:\Users\liqui\AppData\Local\Programs\Python\Launcher, C:\Users\liqui\AppData\Local\Microsoft\WindowsApps, C:\Users\liqui\.local\bin, C:\Users\liqui\AppData\Local\GitHubDesktop\bin, C:\Users\liqui\AppData\Local\Unity\bin, C:\Users\liqui\.dotnet\tools, C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer\Git\cmd, C:\Program Files (x86)\Steam\steamapps\common\Call of Duty HQ\reversal\OpenCode-Unlimited\bin, C:\Users\liqui\AppData\Roaming\npm, C:\Users\liqui\AppData\Local\Programs\Ollama, C:\Users\liqui\AppData\Local\Microsoft\WinGet\Links, C:\Users\liqui\AppData\Local\Programs\Fiddler, C:\Users\liqui\AppData\Local\Programs\Microsoft VS Code\bin, C:\Users\liqui\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim, C:\Program Files\Unity\Hub\Editor\7000.0.0b2\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\platform-tools, C:\Users\liqui\AppData\Local\Programs\lore-desktop, C:\Program Files\Git\usr\bin\vendor_perl, C:\Program Files\Git\usr\bin\core_perl]  
+2027-01-01 08:51:10 DEBUG (ElfHeader) Elf symbol table section .dynsym linked to string table section .dynstr  
+2027-01-01 08:51:10 DEBUG (ElfHeader) Elf relocation table section .rela.dyn linked to symbol table section .dynsym affecting PT_LOAD  
+2027-01-01 08:51:10 DEBUG (ElfHeader) Elf relocation table section .rela.plt linked to symbol table section .dynsym affecting .got.plt  
+2027-01-01 08:51:10 DEBUG (ElfProgramBuilder) Discarding 12-byte alignment/filler segment_2.2 at 001aee84  
+2027-01-01 08:51:10 DEBUG (ElfProgramBuilder) Discarding 4-byte alignment/filler segment_1.8 at 001043fc  
+2027-01-01 08:51:10 DEBUG (ElfProgramBuilder) Discarding 4-byte alignment/filler segment_1.14 at 0012865c  
+2027-01-01 08:51:11 INFO  (ProgramLoader) Additional info:
+Loading file:///C:/Users/liqui/AppData/Local/Temp/claude/s/964524393677/scratchpad/metulas/lib/arm64-v8a/libv40shell.so?MD5=38f16183acd42f98f195b46fd9938cfa...
+Setting block .data.rel.ro to read-only
+Setting block .fini_array to read-only
+Setting block .init_array to read-only
+Setting block .dynamic to read-only
+------------------------------------------------
+
+Linking the External Programs of 'libv40shell.so' to imported libraries...
+  [libopenxr_loader.so] -> not found in project
+  [libandroid.so] -> not found in project
+  [liblog.so] -> not found in project
+  [libEGL.so] -> not found in project
+  [libGLESv3.so] -> not found in project
+  [libjnigraphics.so] -> not found in project
+  [libm.so] -> not found in project
+  [libdl.so] -> not found in project
+  [libc.so] -> not found in project
+------------------------------------------------
+
+Resolving External Symbols of [/libv40shell.so] - 271 unresolved symbols, no external libraries configured - skipping
+  
+2027-01-01 08:51:11 INFO  (HeadlessAnalyzer) IMPORTING: Loaded 0 additional files  
+2027-01-01 08:51:11 INFO  (HeadlessAnalyzer) ANALYZING all memory and code: file:///C:/Users/liqui/AppData/Local/Temp/claude/s/964524393677/scratchpad/metulas/lib/arm64-v8a/libv40shell.so  
+2027-01-01 08:51:11 INFO  (DWARFAnalyzer) Unable to find DWARF information, skipping DWARF analysis  
+2027-01-01 08:51:15 ERROR (CreateFunctionCmd) Failed to create function at 0018f120 since its body contains referring thunk at 0018f118  
+2027-01-01 08:51:29 DEBUG (FidAnalyzer) No FID Libraries apply for language AARCH64:LE:64:v8A  
+2027-01-01 08:51:29 INFO  (PackedDatabaseCache) Packed database cache: C:\Users\liqui\Documents\GitHub\OldHome-1to1\decomp\ghidra\cache\ghidra\packed-db-cache  
+2027-01-01 08:51:29 DEBUG (PackedDatabaseCache) Caching packed database: C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\Base\data\typeinfo\generic\generic_clib_64.gdt  
+2027-01-01 08:51:29 DEBUG (PackedDatabase) Unpacking database C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\Base\data\typeinfo\generic\generic_clib_64.gdt -> C:\Users\liqui\Documents\GitHub\OldHome-1to1\decomp\ghidra\cache\ghidra\packed-db-cache\pdb4A893D02\db.1.gbf  
+2027-01-01 08:51:30 DEBUG (PackedDatabaseCache) Cache update completed: C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Features\Base\data\typeinfo\generic\generic_clib_64.gdt  
+2027-01-01 08:51:30 DEBUG (SleighLanguage) Took 295ms (121ms inside lock) to initialize language C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Processors\x86\data\languages\x86-64.slaspec -> C:\Users\liqui\Desktop\Reverse Engineering\ghidra_12.2_INTERNAL\Ghidra\Processors\x86\data\languages\x86-64.sla  
+2027-01-01 08:51:30 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: generic_clib_64  
+2027-01-01 08:52:36 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    AARCH64 ELF PLT Thunks                     0.189 secs
+    ASCII Strings                              0.302 secs
+    Apply Data Archives                        0.542 secs
+    Basic Constant Reference Analyzer          3.940 secs
+    Call Convention ID                         0.006 secs
+    Call-Fixup Installer                       0.024 secs
+    Create Address Tables                      0.125 secs
+    Create Address Tables - One Time           0.093 secs
+    Create Function                            0.282 secs
+    DWARF                                      0.000 secs
+    Data Reference                             0.213 secs
+    Decompiler Switch Analysis                 8.902 secs
+    Demangler GNU                              0.188 secs
+    Disassemble                                0.312 secs
+    Disassemble Entry Points                   0.099 secs
+    Embedded Media                             0.015 secs
+    External Entry References                  0.000 secs
+    Function ID                                0.158 secs
+    Function Start Search                      0.075 secs
+    Function Start Search After Code           0.065 secs
+    Function Start Search After Data           0.052 secs
+    Function Start Search delayed - One Time   0.014 secs
+    GCC Exception Handlers                     3.175 secs
+    Non-Returning Functions - Discovered       0.304 secs
+    Non-Returning Functions - Known            0.012 secs
+    Reference                                  0.373 secs
+    Shared Return Calls                        0.211 secs
+    Source Language Support                    0.006 secs
+    Stack                                      3.087 secs
+    Subroutine References                      0.121 secs
+    Subroutine References - One Time           0.000 secs
+    Variadic Function Signature Override      62.405 secs
+-----------------------------------------------------
+     Total Time   85 secs
+-----------------------------------------------------
+  
+2027-01-01 08:52:36 INFO  (HeadlessAnalyzer) REPORT: Analysis succeeded for file: file:///C:/Users/liqui/AppData/Local/Temp/claude/s/964524393677/scratchpad/metulas/lib/arm64-v8a/libv40shell.so  
+2027-01-01 08:52:36 INFO  (HeadlessAnalyzer) REPORT: Execute script: ExportAll.java 'C:/Users/liqui/AppData/Local/Temp/claude/s/964524393677/scratchpad/gh/out/v40shell.c'   
+2027-01-01 08:52:38 INFO  (HeadlessAnalyzer) SCRIPT: C:\Users\liqui\Documents\GitHub\OldHome-1to1\decomp\ghidra\scripts\ExportAll.java  
+2027-01-01 08:57:03 INFO  (GhidraScript) ExportAll.java> EXPORT ok=548 failed=1  
+2027-01-01 08:57:03 INFO  (HeadlessAnalyzer) ANALYZING changes made by post scripts: file:///C:/Users/liqui/AppData/Local/Temp/claude/s/964524393677/scratchpad/metulas/lib/arm64-v8a/libv40shell.so  
+2027-01-01 08:57:03 INFO  (HeadlessAnalyzer) REPORT: Post-analysis succeeded for file: file:///C:/Users/liqui/AppData/Local/Temp/claude/s/964524393677/scratchpad/metulas/lib/arm64-v8a/libv40shell.so  
+2027-01-01 08:57:03 INFO  (LocalFileSystem) /libv40shell.so: file created (liqui)  
+2027-01-01 08:57:03 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for: /libv40shell.so (so:/libv40shell.so)  
+2027-01-01 08:57:03 INFO  (HeadlessAnalyzer) REPORT: Import succeeded  
