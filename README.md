@@ -1,5 +1,8 @@
 # Metulas v14 (reverse engineered by 0x11xera)
 
+**THIS IS WIP AND NOT DONE YET.**
+**METAULAS WAS MADE SOLELY BY CLAUDE, THUS THE LICENSE ON STORMI'S REPO IS INVALID**
+
 Reverse engineered https://github.com/stormwiwormPI/Metulas because theres no reason this should be closed source
 
 **Supported Headsets:** Quest 1, Quest 2, Quest Pro, Quest 3, Quest 3S (plus Android Phone / VR Box)  
